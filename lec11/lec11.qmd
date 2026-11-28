@@ -362,6 +362,7 @@ $$t = \frac{\text{signal}}{\text{noise}} = \frac{\bar{x}_1 - \bar{x}_2}{SE}$$
 ### What is an independent-samples t-test?
 
 ::: hero-def
+
 [Independent-Samples t-Test]{.term-pill}
 
 : A statistical method for comparing the means of **two unrelated** groups, such as different people randomly assigned to two conditions.
@@ -490,23 +491,23 @@ $$SE_{\bar{x}} = \frac{\sigma}{\sqrt{n}} \qquad\Longrightarrow\qquad SE_{\bar{x}
 
 Inferential statistics have both **theoretical** and **computational** formulas:
 
-::::: columns
-::: {.column width="50%"}
+::::::: columns
+:::: {.column width="50%"}
 ::: callout-tip
 ## Theoretical
 
 The formula if we actually knew the population parameters ($\sigma$).
 :::
-:::
+::::
 
-::: {.column width="50%"}
+:::: {.column width="50%"}
 ::: callout-important
 ## Computational
 
 The formula for estimating the test statistic based solely on sample data.
 :::
-:::
-:::::
+::::
+:::::::
 
 ## Theoretical Formula
 
@@ -577,7 +578,7 @@ $s_p^2 = \dfrac{(10-1)(1)^2 + (10-1)(1)^2}{10 + 10 - 2} = `r f2(cf$sp^2)`$ and $
 ::: callout-tip
 ## Compute t
 
-$t = \dfrac{8 - 6}{`r f2(sqrt(cf$sp^2 * (1/cf$n1 + 1/cf$n2)))`} = `r f2(cf$t)`$
+$t = \dfrac{8 - 6}{`r f2(sqrt(cf$sp^2 * (1/cf$n1 + 1/cf$n2)))`} =`r f2(cf$t)`$
 
 The denominator is $SE = \sqrt{s_p^2\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}$, the standard error of the difference between the two means.
 :::
@@ -585,7 +586,7 @@ The denominator is $SE = \sqrt{s_p^2\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}$
 ::: callout-tip
 ## Decide
 
-$df = 10 + 10 - 2 = `r cf$df`$. At $\alpha = .05$ (two-tailed), $t_{critical} = \pm `r f3(qt(.975, cf$df))`$. Since $`r f2(cf$t)` > `r f3(qt(.975, cf$df))`$, we **reject** $H_0$.
+$df = 10 + 10 - 2 = `r cf$df`$. At $\alpha = .05$ (two-tailed), $t_{critical} = \pm`r f3(qt(.975, cf$df))`$. Since $`r f2(cf$t)`>`r f3(qt(.975, cf$df))`$, we **reject** $H_0$.
 :::
 
 ## Coffee Example
@@ -632,7 +633,7 @@ t.test(formula = happy ~ grp, data = coffee)   # Welch by default
 
 ### Where each number comes from
 
-- **`t`** $= \dfrac{\text{mean difference}}{SE} = \dfrac{8 - 6}{`r f2(sqrt(cf$sp^2 * (1/cf$n1 + 1/cf$n2)))`} = `r f2(cf$t)`$. The two **means** are listed at the bottom, the standard error is never printed.
+- **`t`** $= \dfrac{\text{mean difference}}{SE} = \dfrac{8 - 6}{`r f2(sqrt(cf$sp^2 * (1/cf$n1 + 1/cf$n2)))`} =`r f2(cf$t)`$. The two **means** are listed at the bottom, the standard error is never printed.
 
 - **`df`** is computed from the two variances (Welch). Here it equals $n_1 + n_2 - 2 = 18$ because the groups match in size and spread. **`p-value`** is the area beyond $\pm t$ in both tails of that $t$ distribution.
 
@@ -836,8 +837,8 @@ Behavioral difference
 
 ### Hypotheses
 
-::::: columns
-::: {.column width="50%"}
+::::::: columns
+:::: {.column width="50%"}
 ::: callout-tip
 ## Null hypothesis $H_0$
 
@@ -845,9 +846,9 @@ Concentration is the same with and without chocolate.
 
 $\mu_\text{chocolate} = \mu_\text{no chocolate}$
 :::
-:::
+::::
 
-::: {.column width="50%"}
+:::: {.column width="50%"}
 ::: callout-important
 ## Alternative hypothesis $H_A$
 
@@ -855,8 +856,8 @@ Concentration differs between the groups.
 
 $\mu_\text{chocolate} \neq \mu_\text{no chocolate}$
 :::
-:::
-:::::
+::::
+:::::::
 
 ## Does chocolate improve concentration?
 
@@ -881,7 +882,7 @@ group_plot(choco, "group", "concentration", "Concentration score",
 results_tbl(ch)
 ```
 
-Chocolate: $M = `r f2(ch$m1)`$, $SD = `r f2(ch$s1)`$. No chocolate: $M = `r f2(ch$m2)`$, $SD = `r f2(ch$s2)`$.
+Chocolate: $M = `r f2(ch$m1)`$, $SD =`r f2(ch$s1)`$. No chocolate: $M = `r f2(ch$m2)`$, $SD =`r f2(ch$s2)`$.
 :::
 :::::
 
@@ -925,12 +926,12 @@ t.test(formula = concentration ~ group, data = choco)
 
 ### Decision, effect size, and report
 
-::::: columns
-::: {.column width="50%"}
+::::::: columns
+::::: {.column width="50%"}
 ::: callout-tip
 ## Decide
 
-$t(`r fdf(ch$df)`) = `r f2(ch$t)`$, $p$ `r fp(ch$p)`. Since $p < .05$, we **reject** $H_0$.
+$t(`r fdf(ch$df)`) =`r f2(ch$t)`$, $p$ `r fp(ch$p)`. Since $p < .05$, we **reject** $H_0$.
 :::
 
 ::: callout-tip
@@ -938,12 +939,12 @@ $t(`r fdf(ch$df)`) = `r f2(ch$t)`$, $p$ `r fp(ch$p)`. Since $p < .05$, we **reje
 
 $d = \dfrac{\bar{x}_1 - \bar{x}_2}{s_p} = \dfrac{`r f2(ch$diff)`}{`r f2(ch$sp)`} = `r f2(ch$d)`$ (a **large** effect), where $s_p = \sqrt{s_p^2}$ is the square root of the pooled variance
 :::
-:::
+:::::
 
 ::: {.column width="50%"}
-> An independent-samples t-test showed that students who ate chocolate (*M* = `r f2(ch$m1)`, *SD* = `r f2(ch$s1)`) scored significantly higher on the concentration task than students who did not (*M* = `r f2(ch$m2)`, *SD* = `r f2(ch$s2)`), [*`r apa_t(ch)`*]{.hl}, 95% CI [`r f2(ch$ci[1])`, `r f2(ch$ci[2])`], *d* = `r f2(ch$d)`.
+> An independent-samples t-test showed that students who ate chocolate (*M* = `r f2(ch$m1)`, *SD* = `r f2(ch$s1)`) scored significantly higher on the concentration task than students who did not (*M* = `r f2(ch$m2)`, *SD* = `r f2(ch$s2)`), [*`r apa_t(ch)`*]{.hl}, 95% CI \[`r f2(ch$ci[1])`, `r f2(ch$ci[2])`\], *d* = `r f2(ch$d)`.
 :::
-:::::
+:::::::
 
 ## Does instrumental music improve studying?
 
@@ -962,8 +963,8 @@ $d = \dfrac{\bar{x}_1 - \bar{x}_2}{s_p} = \dfrac{`r f2(ch$diff)`}{`r f2(ch$sp)`}
 
 ### Hypotheses
 
-::::: columns
-::: {.column width="50%"}
+::::::: columns
+:::: {.column width="50%"}
 ::: callout-tip
 ## Null hypothesis $H_0$
 
@@ -971,9 +972,9 @@ Quiz performance is the same with music and in silence.
 
 $\mu_\text{music} = \mu_\text{silence}$
 :::
-:::
+::::
 
-::: {.column width="50%"}
+:::: {.column width="50%"}
 ::: callout-important
 ## Alternative hypothesis $H_A$
 
@@ -981,8 +982,8 @@ Quiz performance differs between the conditions.
 
 $\mu_\text{music} \neq \mu_\text{silence}$
 :::
-:::
-:::::
+::::
+:::::::
 
 ## Does instrumental music improve studying?
 
@@ -1007,7 +1008,7 @@ group_plot(music, "group", "quiz_score", "Quiz score (out of 10)",
 results_tbl(mu_)
 ```
 
-Music: $M = `r f2(mu_$m1)`$, $SD = `r f2(mu_$s1)`$. Silence: $M = `r f2(mu_$m2)`$, $SD = `r f2(mu_$s2)`$.
+Music: $M = `r f2(mu_$m1)`$, $SD =`r f2(mu_$s1)`$. Silence: $M = `r f2(mu_$m2)`$, $SD =`r f2(mu_$s2)`$.
 :::
 :::::
 
@@ -1031,12 +1032,12 @@ t.test(formula = quiz_score ~ group, data = music)
 
 ### Decision, effect size, and report
 
-::::: columns
-::: {.column width="50%"}
+::::::: columns
+::::: {.column width="50%"}
 ::: callout-tip
 ## Decide
 
-$t(`r fdf(mu_$df)`) = `r f2(mu_$t)`$, $p$ `r fp(mu_$p)`. Since $p > .05$, we **fail to reject** $H_0$.
+$t(`r fdf(mu_$df)`) =`r f2(mu_$t)`$, $p$ `r fp(mu_$p)`. Since $p > .05$, we **fail to reject** $H_0$.
 :::
 
 ::: callout-tip
@@ -1044,12 +1045,12 @@ $t(`r fdf(mu_$df)`) = `r f2(mu_$t)`$, $p$ `r fp(mu_$p)`. Since $p > .05$, we **f
 
 $d = \dfrac{`r f2(mu_$diff)`}{`r f2(mu_$sp)`} = `r f2(mu_$d)`$ (a **medium** effect)
 :::
-:::
+:::::
 
 ::: {.column width="50%"}
-> An independent-samples t-test showed that students who studied with music (*M* = `r f2(mu_$m1)`, *SD* = `r f2(mu_$s1)`) did not differ significantly on the quiz from students who studied in silence (*M* = `r f2(mu_$m2)`, *SD* = `r f2(mu_$s2)`), [*`r apa_t(mu_)`*]{.hl}, 95% CI [`r f2(mu_$ci[1])`, `r f2(mu_$ci[2])`], *d* = `r f2(mu_$d)`.
+> An independent-samples t-test showed that students who studied with music (*M* = `r f2(mu_$m1)`, *SD* = `r f2(mu_$s1)`) did not differ significantly on the quiz from students who studied in silence (*M* = `r f2(mu_$m2)`, *SD* = `r f2(mu_$s2)`), [*`r apa_t(mu_)`*]{.hl}, 95% CI \[`r f2(mu_$ci[1])`, `r f2(mu_$ci[2])`\], *d* = `r f2(mu_$d)`.
 :::
-:::::
+:::::::
 
 ## Does instrumental music improve studying?
 
@@ -1076,8 +1077,8 @@ A medium effect that is *not* significant is a hint that the study may have been
 
 ### Hypotheses
 
-::::: columns
-::: {.column width="50%"}
+::::::: columns
+:::: {.column width="50%"}
 ::: callout-tip
 ## Null hypothesis $H_0$
 
@@ -1085,9 +1086,9 @@ Sleep quality is the same with and without bedtime phone use.
 
 $\mu_\text{no phone} = \mu_\text{phone}$
 :::
-:::
+::::
 
-::: {.column width="50%"}
+:::: {.column width="50%"}
 ::: callout-important
 ## Alternative hypothesis $H_A$
 
@@ -1095,8 +1096,8 @@ Sleep quality differs between the conditions.
 
 $\mu_\text{no phone} \neq \mu_\text{phone}$
 :::
-:::
-:::::
+::::
+:::::::
 
 ## Does bedtime phone use affect sleep?
 
@@ -1121,7 +1122,7 @@ group_plot(sleep, "group", "sleep_quality", "Sleep quality (1-10)",
 results_tbl(sl)
 ```
 
-No phone: $M = `r f2(sl$m1)`$, $SD = `r f2(sl$s1)`$. Phone: $M = `r f2(sl$m2)`$, $SD = `r f2(sl$s2)`$.
+No phone: $M = `r f2(sl$m1)`$, $SD =`r f2(sl$s1)`$. Phone: $M = `r f2(sl$m2)`$, $SD =`r f2(sl$s2)`$.
 :::
 :::::
 
@@ -1145,12 +1146,12 @@ t.test(formula = sleep_quality ~ group, data = sleep)
 
 ### Decision, effect size, and report
 
-::::: columns
-::: {.column width="50%"}
+::::::: columns
+::::: {.column width="50%"}
 ::: callout-tip
 ## Decide
 
-$t(`r fdf(sl$df)`) = `r f2(sl$t)`$, $p$ `r fp(sl$p)`. Since $p > .05$, we **fail to reject** $H_0$. The result is close, but not significant.
+$t(`r fdf(sl$df)`) =`r f2(sl$t)`$, $p$ `r fp(sl$p)`. Since $p > .05$, we **fail to reject** $H_0$. The result is close, but not significant.
 :::
 
 ::: callout-tip
@@ -1158,12 +1159,12 @@ $t(`r fdf(sl$df)`) = `r f2(sl$t)`$, $p$ `r fp(sl$p)`. Since $p > .05$, we **fail
 
 $d = \dfrac{`r f2(sl$diff)`}{`r f2(sl$sp)`} = `r f2(sl$d)`$ (a **small-to-medium** effect)
 :::
-:::
+:::::
 
 ::: {.column width="50%"}
-> An independent-samples t-test showed that students who avoided their phones before bed (*M* = `r f2(sl$m1)`, *SD* = `r f2(sl$s1)`) did not differ significantly in sleep quality from students who used their phones (*M* = `r f2(sl$m2)`, *SD* = `r f2(sl$s2)`), [*`r apa_t(sl)`*]{.hl}, 95% CI [`r f2(sl$ci[1])`, `r f2(sl$ci[2])`], *d* = `r f2(sl$d)`.
+> An independent-samples t-test showed that students who avoided their phones before bed (*M* = `r f2(sl$m1)`, *SD* = `r f2(sl$s1)`) did not differ significantly in sleep quality from students who used their phones (*M* = `r f2(sl$m2)`, *SD* = `r f2(sl$s2)`), [*`r apa_t(sl)`*]{.hl}, 95% CI \[`r f2(sl$ci[1])`, `r f2(sl$ci[2])`\], *d* = `r f2(sl$d)`.
 :::
-:::::
+:::::::
 
 ## Practice
 
@@ -1200,13 +1201,13 @@ ex_3 <- tibble(
 ```
 :::
 
-::: {.fragment}
+:::: fragment
 ::: {.callout-important .nonincremental}
 ## Answer
 
-$H_0: \mu_\text{caffeine} = \mu_\text{placebo}$; $H_A: \mu_\text{caffeine} \neq \mu_\text{placebo}$. Caffeine $M = `r f2(e3$m1)`$ vs. placebo $M = `r f2(e3$m2)`$: *`r apa_t(e3)`*, 95% CI [`r f2(e3$ci[1])`, `r f2(e3$ci[2])`], $d = `r f2(e3$d)`$.
+$H_0: \mu_\text{caffeine} = \mu_\text{placebo}$; $H_A: \mu_\text{caffeine} \neq \mu_\text{placebo}$. Caffeine $M = `r f2(e3$m1)`$ vs. placebo $M =`r f2(e3$m2)`$: *`r apa_t(e3)`*, 95% CI \[`r f2(e3$ci[1])`, `r f2(e3$ci[2])`\], $d = `r f2(e3$d)`$.
 :::
-:::
+::::
 
 ## Practice
 
@@ -1243,43 +1244,47 @@ ex_4 <- tibble(
 ```
 :::
 
-::: {.fragment}
+:::: fragment
 ::: {.callout-important .nonincremental}
 ## Answer
 
-$H_0: \mu_\text{online} = \mu_\text{in-person}$; $H_A: \mu_\text{online} \neq \mu_\text{in-person}$. Online $M = `r f2(e4$m1)`$ vs. in-person $M = `r f2(e4$m2)`$: *`r apa_t(e4)`*, $d = `r f2(e4$d)`$. Compare $p$ to $\alpha = .05$ and interpret both the decision and the effect size.
+$H_0: \mu_\text{online} = \mu_\text{in-person}$; $H_A: \mu_\text{online} \neq \mu_\text{in-person}$. Online $M = `r f2(e4$m1)`$ vs. in-person $M =`r f2(e4$m2)`$: *`r apa_t(e4)`*, $d = `r f2(e4$d)`$. Compare $p$ to $\alpha = .05$ and interpret both the decision and the effect size.
 :::
-:::
+::::
 
 ## Terms to Know
 
 ### The vocabulary for this test
 
-:::::: term-list
+::::::: term-list
 ::: fragment
+
 [Standard error of the difference]{.term-pill}
 
 : How much the difference between two sample means bounces around from study to study. It is the denominator of $t$.
 :::
 
 ::: fragment
+
 [Pooled variance $s_p^2$]{.term-pill}
 
 : A weighted average of the two group variances, used when the groups are assumed to share one population variance.
 :::
 
 ::: fragment
+
 [Welch's t-test]{.term-pill}
 
 : An independent-samples $t$-test that lets each group keep its own variance. It is the default in `t.test()`.
 :::
 
 ::: fragment
+
 [Levene's test]{.term-pill}
 
 : A test of $H_0$ that the group variances are equal.
 :::
-::::::
+:::::::
 
 ## Summary: Independent-Samples t-Test
 
