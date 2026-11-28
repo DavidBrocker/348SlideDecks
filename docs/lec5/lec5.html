@@ -6,14 +6,14 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Dave Brocker">
   <title>PSY 348: Statistics for Psychology – Z-scores</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
@@ -35,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-394c406034f3729805fe34dca4c69db5.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-cdfea34d5cdfb4bdb5236e6858b7e776.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -447,14 +447,14 @@ Dave Brocker
 </div>
 <div class="callout-content">
 <p><span class="math display">\[
-z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
+z = \large{\frac{\boldsymbol{x}-\color{#B5483B}{\bar{x}}}{\color{#5C715E}{s}}}
 \]</span></p>
 </div>
 </div>
 </div>
 <ul>
-<li class="fragment"><p>Subtract the [mean]{style=“color:orange”} value from each [x]{style=“color:red”}.</p></li>
-<li class="fragment"><p>Divide by the <span style="color:pink">standard deviation</span></p></li>
+<li class="fragment"><p>Subtract the <span style="color:#B5483B">mean</span> value from each <strong>x</strong>.</p></li>
+<li class="fragment"><p>Divide by the <span style="color:#5C715E">standard deviation</span></p></li>
 </ul>
 </section>
 <section id="practice-examples" class="slide level2">
@@ -992,31 +992,31 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
 <td class="gt_row gt_right" headers="x">10&nbsp;</td>
 <td class="gt_row gt_right" headers="m">20&nbsp;</td>
 <td class="gt_row gt_right" headers="x-xbar">−10&nbsp;</td>
-<td class="gt_row gt_right" headers="(x-xbar)^2">100&nbsp;</td>
+<td class="gt_row gt_right" headers="a(x-xbar)^2">100&nbsp;</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right gt_striped" headers="x">10&nbsp;</td>
 <td class="gt_row gt_right gt_striped" headers="m">20&nbsp;</td>
 <td class="gt_row gt_right gt_striped" headers="x-xbar">−10&nbsp;</td>
-<td class="gt_row gt_right gt_striped" headers="(x-xbar)^2">100&nbsp;</td>
+<td class="gt_row gt_right gt_striped" headers="a(x-xbar)^2">100&nbsp;</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="x">20&nbsp;</td>
 <td class="gt_row gt_right" headers="m">20&nbsp;</td>
 <td class="gt_row gt_right" headers="x-xbar">  0&nbsp;</td>
-<td class="gt_row gt_right" headers="(x-xbar)^2">  0&nbsp;</td>
+<td class="gt_row gt_right" headers="a(x-xbar)^2">  0&nbsp;</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right gt_striped" headers="x">30&nbsp;</td>
 <td class="gt_row gt_right gt_striped" headers="m">20&nbsp;</td>
 <td class="gt_row gt_right gt_striped" headers="x-xbar"> 10&nbsp;</td>
-<td class="gt_row gt_right gt_striped" headers="(x-xbar)^2">100&nbsp;</td>
+<td class="gt_row gt_right gt_striped" headers="a(x-xbar)^2">100&nbsp;</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="x">30&nbsp;</td>
 <td class="gt_row gt_right" headers="m">20&nbsp;</td>
 <td class="gt_row gt_right" headers="x-xbar"> 10&nbsp;</td>
-<td class="gt_row gt_right" headers="(x-xbar)^2">100&nbsp;</td>
+<td class="gt_row gt_right" headers="a(x-xbar)^2">100&nbsp;</td>
 </tr>
 </tbody>
 </table>
@@ -1039,7 +1039,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
 <p><strong>Average</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="math display">\[\color{red}{\bar{x}} = \frac{\sum{x}}{n}\]</span></p>
+<p><span class="math display">\[\color{#B5483B}{\bar{x}} = \frac{\sum{x}}{n}\]</span></p>
 </div>
 </div>
 </div>
@@ -1053,7 +1053,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
 <p><strong>Standard Deviation</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="math display">\[s = \sqrt{\frac{\sum(x-\color{red}{\bar{x}})^2}{n-1}} = \sqrt{\frac{400}{4}} = \sqrt{100} = 10\]</span></p>
+<p><span class="math display">\[s = \sqrt{\frac{\sum(x-\color{#B5483B}{\bar{x}})^2}{n-1}} = \sqrt{\frac{400}{4}} = \sqrt{100} = 10\]</span></p>
 </div>
 </div>
 </div>
@@ -1067,7 +1067,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
 <p><strong>Z-Score</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="math display">\[z =\frac{x-\color{red}{\bar{x}}}{s} = \frac{10-20}{10} = \frac{-10}{10} = -1\]</span></p>
+<p><span class="math display">\[z =\frac{x-\color{#B5483B}{\bar{x}}}{s} = \frac{10-20}{10} = \frac{-10}{10} = -1\]</span></p>
 </div>
 </div>
 </div>
@@ -1076,29 +1076,29 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
 <section id="z-scores-10" class="slide level2">
 <h2>Z-Scores</h2>
 </section>
-<section id="colorredbarx-fracsumxn-frac1005-20" class="slide level2">
-<h2><span class="math display">\[\color{red}{\bar{x}} = \frac{\sum{x}}{n} = \frac{100}{5} = 20\]</span></h2>
+<section id="colorb5483bbarx-fracsumxn-frac1005-20" class="slide level2">
+<h2><span class="math display">\[\color{#B5483B}{\bar{x}} = \frac{\sum{x}}{n} = \frac{100}{5} = 20\]</span></h2>
 <div class="columns">
 <div class="column" style="width:50%;">
 <div class="cell">
 <div class="cell-output-display">
-<div id="rvwizniqde" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rvwizniqde table {
+<div id="tykgixqiiu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tykgixqiiu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rvwizniqde thead, #rvwizniqde tbody, #rvwizniqde tfoot, #rvwizniqde tr, #rvwizniqde td, #rvwizniqde th {
+#tykgixqiiu thead, #tykgixqiiu tbody, #tykgixqiiu tfoot, #tykgixqiiu tr, #tykgixqiiu td, #tykgixqiiu th {
   border-style: none;
 }
 
-#rvwizniqde p {
+#tykgixqiiu p {
   margin: 0;
   padding: 0;
 }
 
-#rvwizniqde .gt_table {
+#tykgixqiiu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1124,12 +1124,12 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-left-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_caption {
+#tykgixqiiu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rvwizniqde .gt_title {
+#tykgixqiiu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1141,7 +1141,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-bottom-width: 0;
 }
 
-#rvwizniqde .gt_subtitle {
+#tykgixqiiu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1153,7 +1153,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-top-width: 0;
 }
 
-#rvwizniqde .gt_heading {
+#tykgixqiiu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1165,13 +1165,13 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-right-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_bottom_border {
+#tykgixqiiu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_col_headings {
+#tykgixqiiu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1186,7 +1186,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-right-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_col_heading {
+#tykgixqiiu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1206,7 +1206,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   overflow-x: hidden;
 }
 
-#rvwizniqde .gt_column_spanner_outer {
+#tykgixqiiu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1218,15 +1218,15 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   padding-right: 4px;
 }
 
-#rvwizniqde .gt_column_spanner_outer:first-child {
+#tykgixqiiu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rvwizniqde .gt_column_spanner_outer:last-child {
+#tykgixqiiu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rvwizniqde .gt_column_spanner {
+#tykgixqiiu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1238,11 +1238,11 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   width: 100%;
 }
 
-#rvwizniqde .gt_spanner_row {
+#tykgixqiiu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rvwizniqde .gt_group_heading {
+#tykgixqiiu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1268,7 +1268,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   text-align: left;
 }
 
-#rvwizniqde .gt_empty_group_heading {
+#tykgixqiiu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1283,15 +1283,15 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   vertical-align: middle;
 }
 
-#rvwizniqde .gt_from_md > :first-child {
+#tykgixqiiu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rvwizniqde .gt_from_md > :last-child {
+#tykgixqiiu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rvwizniqde .gt_row {
+#tykgixqiiu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1310,7 +1310,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   overflow-x: hidden;
 }
 
-#rvwizniqde .gt_stub {
+#tykgixqiiu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1323,7 +1323,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   padding-right: 5px;
 }
 
-#rvwizniqde .gt_stub_row_group {
+#tykgixqiiu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1337,15 +1337,15 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   vertical-align: top;
 }
 
-#rvwizniqde .gt_row_group_first td {
+#tykgixqiiu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rvwizniqde .gt_row_group_first th {
+#tykgixqiiu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rvwizniqde .gt_summary_row {
+#tykgixqiiu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1355,16 +1355,16 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   padding-right: 5px;
 }
 
-#rvwizniqde .gt_first_summary_row {
+#tykgixqiiu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_first_summary_row.thick {
+#tykgixqiiu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rvwizniqde .gt_last_summary_row {
+#tykgixqiiu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1374,7 +1374,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-bottom-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_grand_summary_row {
+#tykgixqiiu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1384,7 +1384,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   padding-right: 5px;
 }
 
-#rvwizniqde .gt_first_grand_summary_row {
+#tykgixqiiu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1394,7 +1394,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-top-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_last_grand_summary_row_top {
+#tykgixqiiu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1404,11 +1404,11 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-bottom-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_striped {
+#tykgixqiiu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rvwizniqde .gt_table_body {
+#tykgixqiiu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1417,7 +1417,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-bottom-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_footnotes {
+#tykgixqiiu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1431,7 +1431,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-right-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_footnote {
+#tykgixqiiu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1440,7 +1440,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   padding-right: 5px;
 }
 
-#rvwizniqde .gt_sourcenotes {
+#tykgixqiiu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1454,7 +1454,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   border-right-color: #D3D3D3;
 }
 
-#rvwizniqde .gt_sourcenote {
+#tykgixqiiu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1462,72 +1462,72 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
   padding-right: 5px;
 }
 
-#rvwizniqde .gt_left {
+#tykgixqiiu .gt_left {
   text-align: left;
 }
 
-#rvwizniqde .gt_center {
+#tykgixqiiu .gt_center {
   text-align: center;
 }
 
-#rvwizniqde .gt_right {
+#tykgixqiiu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rvwizniqde .gt_font_normal {
+#tykgixqiiu .gt_font_normal {
   font-weight: normal;
 }
 
-#rvwizniqde .gt_font_bold {
+#tykgixqiiu .gt_font_bold {
   font-weight: bold;
 }
 
-#rvwizniqde .gt_font_italic {
+#tykgixqiiu .gt_font_italic {
   font-style: italic;
 }
 
-#rvwizniqde .gt_super {
+#tykgixqiiu .gt_super {
   font-size: 65%;
 }
 
-#rvwizniqde .gt_footnote_marks {
+#tykgixqiiu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rvwizniqde .gt_asterisk {
+#tykgixqiiu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rvwizniqde .gt_indent_1 {
+#tykgixqiiu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rvwizniqde .gt_indent_2 {
+#tykgixqiiu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rvwizniqde .gt_indent_3 {
+#tykgixqiiu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rvwizniqde .gt_indent_4 {
+#tykgixqiiu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rvwizniqde .gt_indent_5 {
+#tykgixqiiu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rvwizniqde .katex-display {
+#tykgixqiiu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rvwizniqde div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#tykgixqiiu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1545,31 +1545,31 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
 <tr class="odd">
 <td class="gt_row gt_right" headers="x">10&nbsp;</td>
 <td class="gt_row gt_right" headers="x-xbar">−10&nbsp;</td>
-<td class="gt_row gt_right" headers="(x-xbar)^2">100&nbsp;</td>
+<td class="gt_row gt_right" headers="a(x-xbar)^2">100&nbsp;</td>
 <td class="gt_row gt_right" headers="z">−1&nbsp;</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="x">10&nbsp;</td>
 <td class="gt_row gt_right" headers="x-xbar">−10&nbsp;</td>
-<td class="gt_row gt_right" headers="(x-xbar)^2">100&nbsp;</td>
+<td class="gt_row gt_right" headers="a(x-xbar)^2">100&nbsp;</td>
 <td class="gt_row gt_right" headers="z">−1&nbsp;</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="x">20&nbsp;</td>
 <td class="gt_row gt_right" headers="x-xbar">  0&nbsp;</td>
-<td class="gt_row gt_right" headers="(x-xbar)^2">  0&nbsp;</td>
+<td class="gt_row gt_right" headers="a(x-xbar)^2">  0&nbsp;</td>
 <td class="gt_row gt_right" headers="z"> 0&nbsp;</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_right" headers="x">30&nbsp;</td>
 <td class="gt_row gt_right" headers="x-xbar"> 10&nbsp;</td>
-<td class="gt_row gt_right" headers="(x-xbar)^2">100&nbsp;</td>
+<td class="gt_row gt_right" headers="a(x-xbar)^2">100&nbsp;</td>
 <td class="gt_row gt_right" headers="z"> 1&nbsp;</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_right" headers="x">30&nbsp;</td>
 <td class="gt_row gt_right" headers="x-xbar"> 10&nbsp;</td>
-<td class="gt_row gt_right" headers="(x-xbar)^2">100&nbsp;</td>
+<td class="gt_row gt_right" headers="a(x-xbar)^2">100&nbsp;</td>
 <td class="gt_row gt_right" headers="z"> 1&nbsp;</td>
 </tr>
 </tbody>
@@ -1698,7 +1698,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'chalkboard': {"buttons":true},
 'drop': {"button":true,"shortcut":"`","engine":"webr","webr":{"packages":["ggplot2","dplyr"]},"pyodide":{"packages":[]}},
 'smaller': false,
@@ -1993,7 +1993,8 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -2002,8 +2003,69 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -2017,6 +2079,7 @@ z = \large{\frac{\color{orange}{x}-\color{red}{\bar{x}}}{\color{pink}{s}}}
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
