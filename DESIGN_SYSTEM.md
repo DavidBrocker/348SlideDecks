@@ -166,6 +166,20 @@ Rule of thumb: tip = *what we do*, important = *what to watch for or what the an
 
 The last four are muted tones chosen to stay distinguishable from the red and sage on the pale background. Reuse these rather than inventing new ones; add a row here when a new symbol needs a color.
 
+**Raw values stay uncolored and bold.** A raw data value (`x`) is written `\boldsymbol{x}` in formulas and `**x**` in text, never given a color. It is a placeholder variable, while the colored symbols above stand for fixed quantities computed from the data.
+
+**Regression term colors (lec16).** The terms of the regression equation have their own colors, none shared with the symbols above. Each clears 4.5:1 on the background (4.83 to 6.37):
+
+| Term | Meaning | Color |
+|---|---|---|
+| $Y_i$ | observed value | `#7E39AC` |
+| $\beta_0$ | intercept | `#4D7326` |
+| $\beta_1$, $\beta_2$ | coefficients | `#475485` |
+| $(A)$, $(Age)$, $(SOB)$ | a participant's value on the predictor | `#26736B` |
+| $e_i$ | error | `#94424B` |
+
+These five stay distinguishable under normal vision, but some pairs get close under red-green color blindness, so each term is also tied to its explanation by position and label, not color alone.
+
 **Define pivotal terms with the term components.** Open a method's deck with a `.hero-def` ("What is a ...?"), and close with a `.term-list` of the vocabulary for that lecture (each pair in its own `::: fragment :::`). The glossary extraction depends on the `.term-pill` markup.
 
 **Fit check.** Slides must fit at 1600x900 with every fragment revealed. Run `scripts/check_slide_overflow.R <deck>` after rendering (the title slide always reports ~980px; ignore it). Fix by splitting the slide or moving the plain-English line to the next slide, not by shrinking fonts.
@@ -182,7 +196,7 @@ The last four are muted tones chosen to stay distinguishable from the red and sa
 
 ## Open items
 
-- Replace named CSS colors in formulas with palette hex tokens in the older decks. Done: lec4, lec6, lec10, lec11. Remaining: a few lines each in lec3/5/9/16. `scripts/check_deck.R` flags them (`[colors]`).
+- Named CSS colors in formulas are replaced with palette hex tokens in every deck (lec3, lec4, lec5, lec6, lec9, lec10, lec11, lec16). Re-render lec3/5/9/16 to confirm the formulas display correctly; `scripts/check_deck.R` flags any new ones (`[colors]`).
 - Retrofit `lec1.qmd`'s 7-term slide into `.term-list` (with per-pair `::: fragment :::`).
 - Missing images still unresolved on lec3/5/7/8/11/15c (lec6's `z-table.png` refs replaced by `.z-excerpt` tables, 9/28) (pre-existing, found during the folder reorg — not a design-system issue but tracked here since it blocks a clean render).
 - Extract the glossary: once several decks use `.term-pill`/`dl`/`dd`, a script can walk every deck and build a site-wide glossary page from the markup alone.
