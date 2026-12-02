@@ -315,7 +315,10 @@ Three groups (coffee, decaf, water), 30 people each, happiness rated 1 to 10.
 
 - What is $H_A$?
 
-  - $H_A: \mu_\text{Coffee} > \mu_{\text{Placebo}} > \mu_\text{Control}$
+  - $H_A$: at least one group mean differs from the others
+
+  - ANOVA is an *omnibus* test: a significant $F$ says the means are not
+    all equal, not *which* ones differ.
 
 ## Between subjects ANOVA
 
@@ -345,7 +348,7 @@ tibble(
   group = c("Coffee","Decaf","Water"),
   happy = c(8,6,5)
 ) |> 
-  ggplot(aes(group,happy, fill = group)) + 
+  ggplot(mapping = aes(x = group, y = happy, fill = group)) + 
   geom_col(color = "black") + 
   theme_minimal() +
   labs(
@@ -400,7 +403,7 @@ tibble(
 
 - Even though each test uses $\alpha(.05)$, the overall chance of
   finding at least one “significant” difference **by chance** jumps to
-  \~15%.
+  \~14%.
 
 ## Why Not Do More T-Tests?
 
@@ -419,34 +422,37 @@ library(gt)
 cof <- 
   tibble(
   condition = 
-    rep(c("Coffee","Placebo","Control"), 
+    rep(x = c("Coffee","Placebo","Control"), 
         each = 30),
-  score = c(rnorm(30,8,1) |> round(0),
-            rnorm(30,6,1) |> round(0),
-            rnorm(30,5,1) |> round(0))
+  score = c(rnorm(n = 30, mean = 8, sd = 1) |> round(digits = 0),
+            rnorm(n = 30, mean = 6, sd = 1) |> round(digits = 0),
+            rnorm(n = 30, mean = 5, sd = 1) |> round(digits = 0))
   ) 
 
-t1 <- t.test(data = cof |> 
+t1 <- t.test(formula = score ~ condition,
+       data = cof |> 
          filter(condition != "Control"), 
-       score~condition, var.equal = TRUE) |> 
+       var.equal = TRUE) |> 
   tidy() |> 
   rename(
     Mean1 = estimate1,
     Mean2 = estimate2
   )
 
-t2 <- t.test(data = cof |> 
+t2 <- t.test(formula = score ~ condition,
+       data = cof |> 
          filter(condition != "Placebo"), 
-       score~condition, var.equal = TRUE) |> 
+       var.equal = TRUE) |> 
   tidy() |> 
   rename(
     Mean1 = estimate1,
     Mean2 = estimate2
   )
 
-t3 <- t.test(data = cof |> 
+t3 <- t.test(formula = score ~ condition,
+       data = cof |> 
          filter(condition != "Coffee"), 
-       score~condition, var.equal = TRUE) |> 
+       var.equal = TRUE) |> 
   tidy() |> 
   rename(
     Mean1 = estimate1,
@@ -463,7 +469,7 @@ t1 |>
     df = parameter
   ) |> 
   select(-method, -alternative) |> 
-  mutate(p = ifelse(p<.01, "<.01", p)) |> 
+  mutate(p = ifelse(test = p < .01, yes = "<.01", no = p)) |> 
   gt() |> 
   fmt_auto() |> 
   cols_align(align = "center") |> 
@@ -494,15 +500,15 @@ library(ggplot2)
 cof <- 
   tibble(
   condition = 
-    rep(c("Coffee","Placebo","Control"), 
+    rep(x = c("Coffee","Placebo","Control"), 
         each = 30),
-  score = c(rnorm(30,7.5,1),
-            rnorm(30,5,1),
-            rnorm(30,5,2))
+  score = c(rnorm(n = 30, mean = 7.5, sd = 1),
+            rnorm(n = 30, mean = 5, sd = 1),
+            rnorm(n = 30, mean = 5, sd = 2))
   ) 
 
 cof |> 
-  ggplot(aes(condition, score, color = condition)) + 
+  ggplot(mapping = aes(x = condition, y = score, color = condition)) + 
   geom_jitter(alpha = .25)  +
   theme_minimal(
     base_size = 20,
@@ -527,7 +533,7 @@ variance across all of the dots?
 cof |> 
     tbl_summary(
       by = "condition",
-      statistic = list(all_continuous() ~ c("{mean}({var}, {sd})"))
+      statistic = list(all_continuous() ~ "{mean} (var = {var}, sd = {sd})")
       ) |> 
   as_gt() |> 
   opt_row_striping() |> 
@@ -541,7 +547,7 @@ cof |>
 
 - If it's all about the means, why is it called Analysis of Variance?
 - To compare the means, we are analyzing two types of variance:
-- Variance among all of the scores *(error group variance)*
+- Variance *within* each group, around its own mean *(error variance)*
 - Variance *between the groups (between group variance).*
 
 ## The F Statistic
@@ -550,7 +556,8 @@ cof |>
 
 - Why do we call it F?
 
-  - Ronald Fischer ™
+  - Named in honor of Sir Ronald Fisher, the statistician who developed
+    ANOVA in the 1920s.
 
 ## Calculating F
 
@@ -578,12 +585,15 @@ ANOVA looks at variance. To calculate the Variance:
 $\Large{s^2 = \frac{\sum(x-\bar{x})^2}{n-1}}$
 :::
 
+- $\sum(x-\bar{x})^2$ means: subtract the mean from each score, square
+  each result, then add them all up.
+
 - Divide by (degrees of freedom).
 
   - **This is the variance**, but in ANOVA we also call it a Mean
     Squared (MS).
 
-## Calculating means squared (SS)
+## Calculating Sum of Squares (SS)
 
 - $MS = \frac{SS}{df}$
 
@@ -591,7 +601,7 @@ $\Large{s^2 = \frac{\sum(x-\bar{x})^2}{n-1}}$
 
 - Divide the SS by the degrees of freedom.
 
-## Calculating means squared (MS)
+## Calculating Mean Squares (MS)
 
 - We will calculate a SS for the between group variance.
 
@@ -603,12 +613,26 @@ $\Large{s^2 = \frac{\sum(x-\bar{x})^2}{n-1}}$
 
 ## Between subjects ANOVA
 
-- $SS_{BG}$ = How much variance comes comes from the group differences?
+- $SS_{B}$ = How much variance comes from the group differences?
 
-- $SS_{Error}$ = How much variance is there in total among all the data
-  points?
+- $SS_{E}$ = How much variance is left over *within* the groups
+  (random error)?
 
-## Calculating means squared (MS)
+## Sum of Squares: The Explicit Form
+
+::: callout-tip
+# SS Formulas
+
+$SS_B = \sum_{j=1}^{k} n_j(\bar{x}_j - \bar{x}_\text{grand})^2 \qquad SS_E = \sum_{j=1}^{k}\sum_{i=1}^{n_j}(x_{ij} - \bar{x}_j)^2$
+:::
+
+- $SS_B$: for each group, take its mean's distance from the grand mean,
+  square it, multiply by the group size, then add the groups up.
+
+- $SS_E$: for every score, take its distance from its own group mean,
+  square it, then add all the scores up.
+
+## Calculating Mean Squares (MS)
 
 $MS_B = \frac{SS_B}{df_B} \\ MS_E = \frac{SS_E}{df_E}$
 
@@ -640,7 +664,7 @@ $MS_B = \frac{SS_B}{df_B} \\ MS_E = \frac{SS_E}{df_E}$
 
 - Total $df_{Total}$= N - 1
 
-## Calculating the Means Squared (MS)
+## Calculating the Mean Squares (MS)
 
 - $MS_B = \frac{SS_B}{df_B}$
 
@@ -721,7 +745,7 @@ between groups:
 
 - $F = \frac{\text{Difference} + MS_E}{{MS_E}}$
 
-- $F = Difference$
+- $F = 1 + \frac{\text{Difference}}{MS_E}$, so $F > 1$
 
 ## Hypothesis testing: ANOVA
 
@@ -743,25 +767,27 @@ between groups:
 If asked to report findings in general or for publication, you need to
 report 5 things:
 
-- F(df for the between group MS, df for the error MS)
+- $df_B$ and $df_E$, written $F(df_B, df_E)$
 
-- F-value
+- The F-value
 
-- p-value
+- The p-value
 
-- Mean and standard deviation of each group
+- The mean and standard deviation of each group
 
-## Reporting F
-
-The group that watched took the SSLD (`M=118.43`, `s=1.02`) did not
-report significantly higher IQ compared to their peers in the control
-group (`M=116.12`, `s=0.98`), and the placebo group (`M=114.2. s =.91`),
-`F(2,297) = .912, p = 0.25`.
+- A plain-language statement of what the result means
 
 ## Reporting F
 
-> There was not a significant difference in happiness between the
-> groups, F (2, 297) = .912, p = 0.25.
+The group that took the SSLD (`M = 118.43`, `s = 15.2`) did not have
+significantly higher IQ than the placebo group (`M = 116.12`,
+`s = 14.8`) or the control group (`M = 114.20`, `s = 15.1`),
+`F(2, 297) = 1.98, p = .14`.
+
+## Reporting F
+
+> There was not a significant difference in IQ between the groups,
+> F(2, 297) = 1.98, p = .14.
 
 ## Identifying Degrees of Freedom
 
