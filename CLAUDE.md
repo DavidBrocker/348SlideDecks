@@ -41,4 +41,4 @@ Each lab `lab#` should have:
 
 ## Related repository: showkitr
 
-R package at `/Users/davebrocker/Desktop/shared_sandbox/showkitr`, remote named `showkitr` (not `origin`): push with `git push showkitr main`. See its `TODO.md` for open work. Keep `"n":` keys quoted in glossary YAML. Run `devtools::document()` after roxygen edits and keep `R CMD check` at 0/0/0.
+R package at `/Users/davebrocker-mba/Developer/packages/showkitr`, remote named `showkitr` (not `origin`): push with `git push showkitr main`. See its `TODO.md` for open work. Keep `"n":` keys quoted in glossary YAML. Run `devtools::document()` after roxygen edits and keep `R CMD check` at 0/0/0.

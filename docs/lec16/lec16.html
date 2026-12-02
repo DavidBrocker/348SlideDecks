@@ -6,17 +6,17 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Dave Brocker">
   <title>PSY 348: Statistics for Psychology – Linear Regression</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
@@ -104,7 +104,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-394c406034f3729805fe34dca4c69db5.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-cdfea34d5cdfb4bdb5236e6858b7e776.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -307,29 +307,29 @@ When we predict <span class="math inline">\(Y\)</span> with <span class="math in
 <h2>Regression Equation</h2>
 <h3 id="step-by-step">Step-by-step</h3>
 <p><span class="math display">\[
-\large{\color{red}{Y_i} = \color{green}{\beta_0} + \color{blue}{\beta_1(A)}+\color{orange}{e_i}}
+\large{\color{#7E39AC}{Y_i} = \color{#4D7326}{\beta_0} + \color{#475485}{\beta_1}\color{#26736B}{(A)}+\color{#94424B}{e_i}}
 \]</span></p>
 <div class="fragment">
-<p><span style="color:red">1. The <strong>observed</strong> value of <span class="math inline">\(Y\)</span> for a particular participant (<span class="math inline">\(i\)</span>)</span></p>
+<p><span style="color:#7E39AC">1. The <strong>observed</strong> value of <span class="math inline">\(Y\)</span> for a particular participant (<span class="math inline">\(i\)</span>)</span></p>
 </div>
 <div class="fragment">
-<p><span style="color:green">2. Intercept</span>: the predicted <span class="math inline">\(Y\)</span> when all predictors are 0</p>
+<p><span style="color:#4D7326">2. Intercept</span>: the predicted <span class="math inline">\(Y\)</span> when all predictors are 0</p>
 </div>
 <div class="fragment">
-<p><span style="color:blue">3. Coefficient (weight)</span>: the predicted change in <span class="math inline">\(Y\)</span> for a one-unit increase in <span class="math inline">\(A\)</span></p>
+<p><span style="color:#475485">3. Coefficient (weight)</span>: the predicted change in <span class="math inline">\(Y\)</span> for a one-unit increase in <span class="math inline">\(A\)</span></p>
 </div>
 <div class="fragment">
-<p><span style="color:black">4. The value of a particular participant on the measure of <span class="math inline">\(A\)</span></span></p>
+<p><span style="color:#26736B">4. The value of a particular participant on the measure of <span class="math inline">\(A\)</span></span></p>
 </div>
 <div class="fragment">
-<p><span style="color:orange">5. Error</span>: random, and therefore cannot be predicted</p>
+<p><span style="color:#94424B">5. Error</span>: random, and therefore cannot be predicted</p>
 </div>
 </section>
 <section id="regression-equation-1" class="slide level2">
 <h2>Regression Equation</h2>
 <h3 id="a-few-ways-to-write-the-same-thing">A few ways to write the same thing</h3>
 <p><span class="math display">\[
-\large{\color{red}{Y_i} = \color{green}{\beta_0} + \color{blue}{\beta_1(A)} + e_i}
+\large{\color{#7E39AC}{Y_i} = \color{#4D7326}{\beta_0} + \color{#475485}{\beta_1}\color{#26736B}{(A)} + e_i}
 \]</span></p>
 <div class="fragment">
 <p><span class="math display">\[\hat{Y} = \beta_0 + \beta_1(A)\]</span></p>
@@ -1089,7 +1089,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
 <section id="regression-equation-3" class="slide level2 scrollable">
 <h2>Regression Equation</h2>
 <h3 id="theoretical">Theoretical</h3>
-<p><span class="math display">\[\large{\color{red}{Y_i} = \color{green}{\beta_0} + \color{orange}{\beta_1}\color{blue}{(Age)} + \color{purple}{\beta_2(SOB)} + e_i}\]</span></p>
+<p><span class="math display">\[\large{\color{#7E39AC}{Y_i} = \color{#4D7326}{\beta_0} + \color{#475485}{\beta_1}\color{#26736B}{(Age)} + \color{#475485}{\beta_2}\color{#26736B}{(SOB)} + e_i}\]</span></p>
 <ol type="1">
 <li class="fragment"><p>The observed degree of social media use for a participant “<span class="math inline">\(i\)</span>”</p></li>
 <li class="fragment"><p>Intercept: predicted social media use when all other predictors are 0</p></li>
@@ -1105,23 +1105,23 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
 <h3 id="model-coefficients">Model coefficients</h3>
 <div class="cell">
 <div class="cell-output-display">
-<div id="phgjqrhsjw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#phgjqrhsjw table {
+<div id="lzdmnupwah" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lzdmnupwah table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#phgjqrhsjw thead, #phgjqrhsjw tbody, #phgjqrhsjw tfoot, #phgjqrhsjw tr, #phgjqrhsjw td, #phgjqrhsjw th {
+#lzdmnupwah thead, #lzdmnupwah tbody, #lzdmnupwah tfoot, #lzdmnupwah tr, #lzdmnupwah td, #lzdmnupwah th {
   border-style: none;
 }
 
-#phgjqrhsjw p {
+#lzdmnupwah p {
   margin: 0;
   padding: 0;
 }
 
-#phgjqrhsjw .gt_table {
+#lzdmnupwah .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1147,12 +1147,12 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-left-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_caption {
+#lzdmnupwah .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#phgjqrhsjw .gt_title {
+#lzdmnupwah .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1164,7 +1164,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-width: 0;
 }
 
-#phgjqrhsjw .gt_subtitle {
+#lzdmnupwah .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1176,7 +1176,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-top-width: 0;
 }
 
-#phgjqrhsjw .gt_heading {
+#lzdmnupwah .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1188,13 +1188,13 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_bottom_border {
+#lzdmnupwah .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_col_headings {
+#lzdmnupwah .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1209,7 +1209,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_col_heading {
+#lzdmnupwah .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1229,7 +1229,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   overflow-x: hidden;
 }
 
-#phgjqrhsjw .gt_column_spanner_outer {
+#lzdmnupwah .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1241,15 +1241,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 4px;
 }
 
-#phgjqrhsjw .gt_column_spanner_outer:first-child {
+#lzdmnupwah .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#phgjqrhsjw .gt_column_spanner_outer:last-child {
+#lzdmnupwah .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#phgjqrhsjw .gt_column_spanner {
+#lzdmnupwah .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1261,11 +1261,11 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   width: 100%;
 }
 
-#phgjqrhsjw .gt_spanner_row {
+#lzdmnupwah .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#phgjqrhsjw .gt_group_heading {
+#lzdmnupwah .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1291,7 +1291,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   text-align: left;
 }
 
-#phgjqrhsjw .gt_empty_group_heading {
+#lzdmnupwah .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1306,15 +1306,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   vertical-align: middle;
 }
 
-#phgjqrhsjw .gt_from_md > :first-child {
+#lzdmnupwah .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#phgjqrhsjw .gt_from_md > :last-child {
+#lzdmnupwah .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#phgjqrhsjw .gt_row {
+#lzdmnupwah .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1333,7 +1333,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   overflow-x: hidden;
 }
 
-#phgjqrhsjw .gt_stub {
+#lzdmnupwah .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1346,7 +1346,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#phgjqrhsjw .gt_stub_row_group {
+#lzdmnupwah .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1360,15 +1360,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   vertical-align: top;
 }
 
-#phgjqrhsjw .gt_row_group_first td {
+#lzdmnupwah .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#phgjqrhsjw .gt_row_group_first th {
+#lzdmnupwah .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#phgjqrhsjw .gt_summary_row {
+#lzdmnupwah .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1378,16 +1378,16 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#phgjqrhsjw .gt_first_summary_row {
+#lzdmnupwah .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_first_summary_row.thick {
+#lzdmnupwah .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#phgjqrhsjw .gt_last_summary_row {
+#lzdmnupwah .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1397,7 +1397,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_grand_summary_row {
+#lzdmnupwah .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1407,7 +1407,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#phgjqrhsjw .gt_first_grand_summary_row {
+#lzdmnupwah .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1417,7 +1417,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-top-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_last_grand_summary_row_top {
+#lzdmnupwah .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1427,11 +1427,11 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_striped {
+#lzdmnupwah .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#phgjqrhsjw .gt_table_body {
+#lzdmnupwah .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1440,7 +1440,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_footnotes {
+#lzdmnupwah .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1454,7 +1454,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_footnote {
+#lzdmnupwah .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1463,7 +1463,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#phgjqrhsjw .gt_sourcenotes {
+#lzdmnupwah .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1477,7 +1477,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#phgjqrhsjw .gt_sourcenote {
+#lzdmnupwah .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1485,72 +1485,72 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#phgjqrhsjw .gt_left {
+#lzdmnupwah .gt_left {
   text-align: left;
 }
 
-#phgjqrhsjw .gt_center {
+#lzdmnupwah .gt_center {
   text-align: center;
 }
 
-#phgjqrhsjw .gt_right {
+#lzdmnupwah .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#phgjqrhsjw .gt_font_normal {
+#lzdmnupwah .gt_font_normal {
   font-weight: normal;
 }
 
-#phgjqrhsjw .gt_font_bold {
+#lzdmnupwah .gt_font_bold {
   font-weight: bold;
 }
 
-#phgjqrhsjw .gt_font_italic {
+#lzdmnupwah .gt_font_italic {
   font-style: italic;
 }
 
-#phgjqrhsjw .gt_super {
+#lzdmnupwah .gt_super {
   font-size: 65%;
 }
 
-#phgjqrhsjw .gt_footnote_marks {
+#lzdmnupwah .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#phgjqrhsjw .gt_asterisk {
+#lzdmnupwah .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#phgjqrhsjw .gt_indent_1 {
+#lzdmnupwah .gt_indent_1 {
   text-indent: 5px;
 }
 
-#phgjqrhsjw .gt_indent_2 {
+#lzdmnupwah .gt_indent_2 {
   text-indent: 10px;
 }
 
-#phgjqrhsjw .gt_indent_3 {
+#lzdmnupwah .gt_indent_3 {
   text-indent: 15px;
 }
 
-#phgjqrhsjw .gt_indent_4 {
+#lzdmnupwah .gt_indent_4 {
   text-indent: 20px;
 }
 
-#phgjqrhsjw .gt_indent_5 {
+#lzdmnupwah .gt_indent_5 {
   text-indent: 25px;
 }
 
-#phgjqrhsjw .katex-display {
+#lzdmnupwah .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#phgjqrhsjw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#lzdmnupwah div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1603,23 +1603,23 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
 <h3 id="model-summary">Model summary</h3>
 <div class="cell">
 <div class="cell-output-display">
-<div id="rpcabbhztn" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#rpcabbhztn table {
+<div id="hjyhruiggz" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#hjyhruiggz table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#rpcabbhztn thead, #rpcabbhztn tbody, #rpcabbhztn tfoot, #rpcabbhztn tr, #rpcabbhztn td, #rpcabbhztn th {
+#hjyhruiggz thead, #hjyhruiggz tbody, #hjyhruiggz tfoot, #hjyhruiggz tr, #hjyhruiggz td, #hjyhruiggz th {
   border-style: none;
 }
 
-#rpcabbhztn p {
+#hjyhruiggz p {
   margin: 0;
   padding: 0;
 }
 
-#rpcabbhztn .gt_table {
+#hjyhruiggz .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1645,12 +1645,12 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-left-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_caption {
+#hjyhruiggz .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#rpcabbhztn .gt_title {
+#hjyhruiggz .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1662,7 +1662,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-width: 0;
 }
 
-#rpcabbhztn .gt_subtitle {
+#hjyhruiggz .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1674,7 +1674,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-top-width: 0;
 }
 
-#rpcabbhztn .gt_heading {
+#hjyhruiggz .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1686,13 +1686,13 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_bottom_border {
+#hjyhruiggz .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_col_headings {
+#hjyhruiggz .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1707,7 +1707,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_col_heading {
+#hjyhruiggz .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1727,7 +1727,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   overflow-x: hidden;
 }
 
-#rpcabbhztn .gt_column_spanner_outer {
+#hjyhruiggz .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1739,15 +1739,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 4px;
 }
 
-#rpcabbhztn .gt_column_spanner_outer:first-child {
+#hjyhruiggz .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#rpcabbhztn .gt_column_spanner_outer:last-child {
+#hjyhruiggz .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#rpcabbhztn .gt_column_spanner {
+#hjyhruiggz .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1759,11 +1759,11 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   width: 100%;
 }
 
-#rpcabbhztn .gt_spanner_row {
+#hjyhruiggz .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#rpcabbhztn .gt_group_heading {
+#hjyhruiggz .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1789,7 +1789,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   text-align: left;
 }
 
-#rpcabbhztn .gt_empty_group_heading {
+#hjyhruiggz .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1804,15 +1804,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   vertical-align: middle;
 }
 
-#rpcabbhztn .gt_from_md > :first-child {
+#hjyhruiggz .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#rpcabbhztn .gt_from_md > :last-child {
+#hjyhruiggz .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#rpcabbhztn .gt_row {
+#hjyhruiggz .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1831,7 +1831,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   overflow-x: hidden;
 }
 
-#rpcabbhztn .gt_stub {
+#hjyhruiggz .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1844,7 +1844,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#rpcabbhztn .gt_stub_row_group {
+#hjyhruiggz .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1858,15 +1858,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   vertical-align: top;
 }
 
-#rpcabbhztn .gt_row_group_first td {
+#hjyhruiggz .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#rpcabbhztn .gt_row_group_first th {
+#hjyhruiggz .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#rpcabbhztn .gt_summary_row {
+#hjyhruiggz .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1876,16 +1876,16 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#rpcabbhztn .gt_first_summary_row {
+#hjyhruiggz .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_first_summary_row.thick {
+#hjyhruiggz .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#rpcabbhztn .gt_last_summary_row {
+#hjyhruiggz .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1895,7 +1895,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_grand_summary_row {
+#hjyhruiggz .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1905,7 +1905,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#rpcabbhztn .gt_first_grand_summary_row {
+#hjyhruiggz .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1915,7 +1915,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-top-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_last_grand_summary_row_top {
+#hjyhruiggz .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1925,11 +1925,11 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_striped {
+#hjyhruiggz .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#rpcabbhztn .gt_table_body {
+#hjyhruiggz .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1938,7 +1938,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_footnotes {
+#hjyhruiggz .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1952,7 +1952,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_footnote {
+#hjyhruiggz .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1961,7 +1961,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#rpcabbhztn .gt_sourcenotes {
+#hjyhruiggz .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1975,7 +1975,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#rpcabbhztn .gt_sourcenote {
+#hjyhruiggz .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1983,72 +1983,72 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#rpcabbhztn .gt_left {
+#hjyhruiggz .gt_left {
   text-align: left;
 }
 
-#rpcabbhztn .gt_center {
+#hjyhruiggz .gt_center {
   text-align: center;
 }
 
-#rpcabbhztn .gt_right {
+#hjyhruiggz .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#rpcabbhztn .gt_font_normal {
+#hjyhruiggz .gt_font_normal {
   font-weight: normal;
 }
 
-#rpcabbhztn .gt_font_bold {
+#hjyhruiggz .gt_font_bold {
   font-weight: bold;
 }
 
-#rpcabbhztn .gt_font_italic {
+#hjyhruiggz .gt_font_italic {
   font-style: italic;
 }
 
-#rpcabbhztn .gt_super {
+#hjyhruiggz .gt_super {
   font-size: 65%;
 }
 
-#rpcabbhztn .gt_footnote_marks {
+#hjyhruiggz .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#rpcabbhztn .gt_asterisk {
+#hjyhruiggz .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#rpcabbhztn .gt_indent_1 {
+#hjyhruiggz .gt_indent_1 {
   text-indent: 5px;
 }
 
-#rpcabbhztn .gt_indent_2 {
+#hjyhruiggz .gt_indent_2 {
   text-indent: 10px;
 }
 
-#rpcabbhztn .gt_indent_3 {
+#hjyhruiggz .gt_indent_3 {
   text-indent: 15px;
 }
 
-#rpcabbhztn .gt_indent_4 {
+#hjyhruiggz .gt_indent_4 {
   text-indent: 20px;
 }
 
-#rpcabbhztn .gt_indent_5 {
+#hjyhruiggz .gt_indent_5 {
   text-indent: 25px;
 }
 
-#rpcabbhztn .katex-display {
+#hjyhruiggz .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#rpcabbhztn div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#hjyhruiggz div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2189,23 +2189,23 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
 <h2>Fit the Model</h2>
 <div class="cell">
 <div class="cell-output-display">
-<div id="hxweqzyykw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hxweqzyykw table {
+<div id="jxvwzkaysj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#jxvwzkaysj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hxweqzyykw thead, #hxweqzyykw tbody, #hxweqzyykw tfoot, #hxweqzyykw tr, #hxweqzyykw td, #hxweqzyykw th {
+#jxvwzkaysj thead, #jxvwzkaysj tbody, #jxvwzkaysj tfoot, #jxvwzkaysj tr, #jxvwzkaysj td, #jxvwzkaysj th {
   border-style: none;
 }
 
-#hxweqzyykw p {
+#jxvwzkaysj p {
   margin: 0;
   padding: 0;
 }
 
-#hxweqzyykw .gt_table {
+#jxvwzkaysj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2231,12 +2231,12 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-left-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_caption {
+#jxvwzkaysj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hxweqzyykw .gt_title {
+#jxvwzkaysj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2248,7 +2248,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-width: 0;
 }
 
-#hxweqzyykw .gt_subtitle {
+#jxvwzkaysj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2260,7 +2260,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-top-width: 0;
 }
 
-#hxweqzyykw .gt_heading {
+#jxvwzkaysj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2272,13 +2272,13 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_bottom_border {
+#jxvwzkaysj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_col_headings {
+#jxvwzkaysj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2293,7 +2293,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_col_heading {
+#jxvwzkaysj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2313,7 +2313,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   overflow-x: hidden;
 }
 
-#hxweqzyykw .gt_column_spanner_outer {
+#jxvwzkaysj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2325,15 +2325,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 4px;
 }
 
-#hxweqzyykw .gt_column_spanner_outer:first-child {
+#jxvwzkaysj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hxweqzyykw .gt_column_spanner_outer:last-child {
+#jxvwzkaysj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hxweqzyykw .gt_column_spanner {
+#jxvwzkaysj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2345,11 +2345,11 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   width: 100%;
 }
 
-#hxweqzyykw .gt_spanner_row {
+#jxvwzkaysj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hxweqzyykw .gt_group_heading {
+#jxvwzkaysj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2375,7 +2375,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   text-align: left;
 }
 
-#hxweqzyykw .gt_empty_group_heading {
+#jxvwzkaysj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2390,15 +2390,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   vertical-align: middle;
 }
 
-#hxweqzyykw .gt_from_md > :first-child {
+#jxvwzkaysj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hxweqzyykw .gt_from_md > :last-child {
+#jxvwzkaysj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hxweqzyykw .gt_row {
+#jxvwzkaysj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2417,7 +2417,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   overflow-x: hidden;
 }
 
-#hxweqzyykw .gt_stub {
+#jxvwzkaysj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2430,7 +2430,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#hxweqzyykw .gt_stub_row_group {
+#jxvwzkaysj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2444,15 +2444,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   vertical-align: top;
 }
 
-#hxweqzyykw .gt_row_group_first td {
+#jxvwzkaysj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hxweqzyykw .gt_row_group_first th {
+#jxvwzkaysj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hxweqzyykw .gt_summary_row {
+#jxvwzkaysj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2462,16 +2462,16 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#hxweqzyykw .gt_first_summary_row {
+#jxvwzkaysj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_first_summary_row.thick {
+#jxvwzkaysj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hxweqzyykw .gt_last_summary_row {
+#jxvwzkaysj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2481,7 +2481,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_grand_summary_row {
+#jxvwzkaysj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2491,7 +2491,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#hxweqzyykw .gt_first_grand_summary_row {
+#jxvwzkaysj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2501,7 +2501,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-top-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_last_grand_summary_row_top {
+#jxvwzkaysj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2511,11 +2511,11 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_striped {
+#jxvwzkaysj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hxweqzyykw .gt_table_body {
+#jxvwzkaysj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2524,7 +2524,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_footnotes {
+#jxvwzkaysj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2538,7 +2538,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_footnote {
+#jxvwzkaysj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2547,7 +2547,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#hxweqzyykw .gt_sourcenotes {
+#jxvwzkaysj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2561,7 +2561,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#hxweqzyykw .gt_sourcenote {
+#jxvwzkaysj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2569,72 +2569,72 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#hxweqzyykw .gt_left {
+#jxvwzkaysj .gt_left {
   text-align: left;
 }
 
-#hxweqzyykw .gt_center {
+#jxvwzkaysj .gt_center {
   text-align: center;
 }
 
-#hxweqzyykw .gt_right {
+#jxvwzkaysj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hxweqzyykw .gt_font_normal {
+#jxvwzkaysj .gt_font_normal {
   font-weight: normal;
 }
 
-#hxweqzyykw .gt_font_bold {
+#jxvwzkaysj .gt_font_bold {
   font-weight: bold;
 }
 
-#hxweqzyykw .gt_font_italic {
+#jxvwzkaysj .gt_font_italic {
   font-style: italic;
 }
 
-#hxweqzyykw .gt_super {
+#jxvwzkaysj .gt_super {
   font-size: 65%;
 }
 
-#hxweqzyykw .gt_footnote_marks {
+#jxvwzkaysj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hxweqzyykw .gt_asterisk {
+#jxvwzkaysj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hxweqzyykw .gt_indent_1 {
+#jxvwzkaysj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hxweqzyykw .gt_indent_2 {
+#jxvwzkaysj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hxweqzyykw .gt_indent_3 {
+#jxvwzkaysj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hxweqzyykw .gt_indent_4 {
+#jxvwzkaysj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hxweqzyykw .gt_indent_5 {
+#jxvwzkaysj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hxweqzyykw .katex-display {
+#jxvwzkaysj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hxweqzyykw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#jxvwzkaysj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2755,23 +2755,23 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
 </blockquote>
 <div class="cell">
 <div class="cell-output-display">
-<div id="qhonnzqarr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qhonnzqarr table {
+<div id="uvmkkytzgy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#uvmkkytzgy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qhonnzqarr thead, #qhonnzqarr tbody, #qhonnzqarr tfoot, #qhonnzqarr tr, #qhonnzqarr td, #qhonnzqarr th {
+#uvmkkytzgy thead, #uvmkkytzgy tbody, #uvmkkytzgy tfoot, #uvmkkytzgy tr, #uvmkkytzgy td, #uvmkkytzgy th {
   border-style: none;
 }
 
-#qhonnzqarr p {
+#uvmkkytzgy p {
   margin: 0;
   padding: 0;
 }
 
-#qhonnzqarr .gt_table {
+#uvmkkytzgy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2797,12 +2797,12 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-left-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_caption {
+#uvmkkytzgy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qhonnzqarr .gt_title {
+#uvmkkytzgy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2814,7 +2814,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-width: 0;
 }
 
-#qhonnzqarr .gt_subtitle {
+#uvmkkytzgy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2826,7 +2826,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-top-width: 0;
 }
 
-#qhonnzqarr .gt_heading {
+#uvmkkytzgy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2838,13 +2838,13 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_bottom_border {
+#uvmkkytzgy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_col_headings {
+#uvmkkytzgy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2859,7 +2859,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_col_heading {
+#uvmkkytzgy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2879,7 +2879,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   overflow-x: hidden;
 }
 
-#qhonnzqarr .gt_column_spanner_outer {
+#uvmkkytzgy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2891,15 +2891,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 4px;
 }
 
-#qhonnzqarr .gt_column_spanner_outer:first-child {
+#uvmkkytzgy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qhonnzqarr .gt_column_spanner_outer:last-child {
+#uvmkkytzgy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qhonnzqarr .gt_column_spanner {
+#uvmkkytzgy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2911,11 +2911,11 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   width: 100%;
 }
 
-#qhonnzqarr .gt_spanner_row {
+#uvmkkytzgy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qhonnzqarr .gt_group_heading {
+#uvmkkytzgy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2941,7 +2941,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   text-align: left;
 }
 
-#qhonnzqarr .gt_empty_group_heading {
+#uvmkkytzgy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2956,15 +2956,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   vertical-align: middle;
 }
 
-#qhonnzqarr .gt_from_md > :first-child {
+#uvmkkytzgy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qhonnzqarr .gt_from_md > :last-child {
+#uvmkkytzgy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qhonnzqarr .gt_row {
+#uvmkkytzgy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2983,7 +2983,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   overflow-x: hidden;
 }
 
-#qhonnzqarr .gt_stub {
+#uvmkkytzgy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2996,7 +2996,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#qhonnzqarr .gt_stub_row_group {
+#uvmkkytzgy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3010,15 +3010,15 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   vertical-align: top;
 }
 
-#qhonnzqarr .gt_row_group_first td {
+#uvmkkytzgy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qhonnzqarr .gt_row_group_first th {
+#uvmkkytzgy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qhonnzqarr .gt_summary_row {
+#uvmkkytzgy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3028,16 +3028,16 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#qhonnzqarr .gt_first_summary_row {
+#uvmkkytzgy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_first_summary_row.thick {
+#uvmkkytzgy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qhonnzqarr .gt_last_summary_row {
+#uvmkkytzgy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3047,7 +3047,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_grand_summary_row {
+#uvmkkytzgy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3057,7 +3057,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#qhonnzqarr .gt_first_grand_summary_row {
+#uvmkkytzgy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3067,7 +3067,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-top-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_last_grand_summary_row_top {
+#uvmkkytzgy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3077,11 +3077,11 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_striped {
+#uvmkkytzgy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qhonnzqarr .gt_table_body {
+#uvmkkytzgy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3090,7 +3090,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-bottom-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_footnotes {
+#uvmkkytzgy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3104,7 +3104,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_footnote {
+#uvmkkytzgy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3113,7 +3113,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#qhonnzqarr .gt_sourcenotes {
+#uvmkkytzgy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3127,7 +3127,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   border-right-color: #D3D3D3;
 }
 
-#qhonnzqarr .gt_sourcenote {
+#uvmkkytzgy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3135,72 +3135,72 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
   padding-right: 5px;
 }
 
-#qhonnzqarr .gt_left {
+#uvmkkytzgy .gt_left {
   text-align: left;
 }
 
-#qhonnzqarr .gt_center {
+#uvmkkytzgy .gt_center {
   text-align: center;
 }
 
-#qhonnzqarr .gt_right {
+#uvmkkytzgy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qhonnzqarr .gt_font_normal {
+#uvmkkytzgy .gt_font_normal {
   font-weight: normal;
 }
 
-#qhonnzqarr .gt_font_bold {
+#uvmkkytzgy .gt_font_bold {
   font-weight: bold;
 }
 
-#qhonnzqarr .gt_font_italic {
+#uvmkkytzgy .gt_font_italic {
   font-style: italic;
 }
 
-#qhonnzqarr .gt_super {
+#uvmkkytzgy .gt_super {
   font-size: 65%;
 }
 
-#qhonnzqarr .gt_footnote_marks {
+#uvmkkytzgy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qhonnzqarr .gt_asterisk {
+#uvmkkytzgy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qhonnzqarr .gt_indent_1 {
+#uvmkkytzgy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qhonnzqarr .gt_indent_2 {
+#uvmkkytzgy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qhonnzqarr .gt_indent_3 {
+#uvmkkytzgy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qhonnzqarr .gt_indent_4 {
+#uvmkkytzgy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qhonnzqarr .gt_indent_5 {
+#uvmkkytzgy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qhonnzqarr .katex-display {
+#uvmkkytzgy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qhonnzqarr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#uvmkkytzgy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3577,7 +3577,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'chalkboard': {"buttons":true},
 'drop': {"button":true,"shortcut":"`","engine":"webr","webr":{"packages":[]},"pyodide":{"packages":[]}},
 'smaller': false,
@@ -3897,7 +3897,8 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -3906,8 +3907,69 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -3921,6 +3983,7 @@ Is the model <strong>as a whole</strong> a significant predictor of <span class=
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
