@@ -779,17 +779,6 @@ Prof Brocker's SSLD study: three groups of `100` (SSLD, placebo, nothing), then 
 - **DV:** IQ Score
 :::
 
-## Between-Subjects ANOVA Example
-
-### The SSLD study, again
-
-> Prof Brocker gives one group of `100` participants the
-> `Super Secret Limitless Drug`. He gives another group of `100`
-> participants a `placebo`. He gives the third group of `100`
-> participants `nothing`. All participants then complete an IQ test. He
-> wants to know if those who took the `SSLD` have significantly higher
-> IQ than the placebo and the control groups.
-
 ## Interpreting F
 
 ### If there is no group difference
@@ -837,6 +826,35 @@ $MS_B$ is made up of $MS_E$ + the theoretical difference between groups:
 
 - $F \gt 1$ = Refer to p-value, Reject the Null Hypothesis
 :::
+
+## Running ANOVA in R
+
+### The SSLD study
+
+::: {.codewindow .r .codewindow-dark}
+ssld_anova.R
+
+```{r}
+#| label: ssld-anova
+#| echo: true
+#| code-fold: false
+#| message: false
+ssld <- read_csv(file = "data/ssld_iq.csv")
+
+ssld_aov <- aov(formula = iq ~ drug, data = ssld)
+summary(object = ssld_aov)
+```
+:::
+
+## Running ANOVA in R
+
+### Where each number comes from
+
+- **`drug` row** is the between-groups line: $df_B = k - 1 = 3 - 1 = 2$. **`Residuals`** is the within-groups (error) line: $df_E = N - k = 300 - 3 = 297$.
+
+- $MS_B = \dfrac{SS_B}{df_B} = \dfrac{`r f2(x = ssld_row$sumsq)`}{2} = `r f2(x = ssld_row$meansq)`$ and $MS_E = \dfrac{SS_E}{df_E} = \dfrac{`r f2(x = ssld_err$sumsq)`}{297} = `r f2(x = ssld_err$meansq)`$
+
+- $F = \dfrac{MS_B}{MS_E} = \dfrac{`r f2(x = ssld_row$meansq)`}{`r f2(x = ssld_err$meansq)`} = `r f2(x = ssld_row$statistic)`$. The `Pr(>F)` column is the p-value, the area beyond that $F$ in the $F$ distribution with (2, 297) df.
 
 ## Reporting F
 

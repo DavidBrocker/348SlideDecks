@@ -5932,5 +5932,19 @@
     "title": "Analysis of Variance",
     "section": "Terms to Know",
     "text": "Terms to Know\nThe vocabulary for this lecture\n\n\n\nOmnibus test\n\nOne test of whether the group means are not all equal. It does not say which groups differ.\n\n\n\n\n\nFamilywise error rate\n\nThe chance of at least one false positive across several tests, \\(1 - (1 - \\alpha)^k\\). Three t-tests at \\(\\alpha = .05\\) give about 14%.\n\n\n\n\n\nSum of squares and mean square\n\n\\(SS\\) adds up squared distances. Dividing by the degrees of freedom gives a variance, \\(MS = SS / df\\).\n\n\n\n\n\nF statistic\n\nBetween-group over within-group variance, \\(F = MS_B / MS_E\\). If \\(H_0\\) is true, \\(F\\) is about 1."
+  },
+  {
+    "objectID": "lec12/lec12.html#running-anova-in-r",
+    "href": "lec12/lec12.html#running-anova-in-r",
+    "title": "Analysis of Variance",
+    "section": "Running ANOVA in R",
+    "text": "Running ANOVA in R\nThe SSLD study\n\nssld_anova.R\n\nssld &lt;- read_csv(file = \"data/ssld_iq.csv\")\n\nssld_aov &lt;- aov(formula = iq ~ drug, data = ssld)\nsummary(object = ssld_aov)\n\n             Df Sum Sq Mean Sq F value Pr(&gt;F)\ndrug          2    897   448.6   1.984  0.139\nResiduals   297  67133   226.0"
+  },
+  {
+    "objectID": "lec12/lec12.html#running-anova-in-r-1",
+    "href": "lec12/lec12.html#running-anova-in-r-1",
+    "title": "Analysis of Variance",
+    "section": "Running ANOVA in R",
+    "text": "Running ANOVA in R\nWhere each number comes from\n\ndrug row is the between-groups line: \\(df_B = k - 1 = 3 - 1 = 2\\). Residuals is the within-groups (error) line: \\(df_E = N - k = 300 - 3 = 297\\).\n\\(MS_B = \\dfrac{SS_B}{df_B} = \\dfrac{897.14}{2} = 448.57\\) and \\(MS_E = \\dfrac{SS_E}{df_E} = \\dfrac{67133.37}{297} = 226.04\\)\n\\(F = \\dfrac{MS_B}{MS_E} = \\dfrac{448.57}{226.04} = 1.98\\). The Pr(&gt;F) column is the p-value, the area beyond that \\(F\\) in the \\(F\\) distribution with (2, 297) df."
   }
 ]
