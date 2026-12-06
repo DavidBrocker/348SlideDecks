@@ -1,20 +1,22 @@
 ---
 title: "Analysis of Variance"
-subtitle: "Lecture 12"
+subtitle: "PSY 348: Lecture 12"
 author: "Dave Brocker"
-footer: "PSY 348 - Statistics for Psychology"
 institute: "Farmingdale State College"
-format: 
+footer: "Analysis of Variance | ⬡⬢⬡⬢⬡⬢"
+format:
   revealjs:
     theme: ../custom.scss
     scrollable: true
     width: 1600
     height: 900
-    incremental: true   
+    incremental: true
     touch: true
     chalkboard: true
     lightbox: true
     code-fold: true
+    slide-number: c/t
+    include-after-body: ../title-bg.html
     drop:
       engine: webr
       webr:
@@ -23,19 +25,83 @@ format:
          - dplyr
 revealjs-plugins:
   - drop
-editor: 
-  markdown: 
+editor:
+  markdown:
     wrap: 72
 ---
 
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(broom)
+library(gt)
+library(gtsummary)
+
+# Site tokens (see custom.scss / DESIGN_SYSTEM.md)
+sage  <- "#5C715E"  # $accent
+sage2 <- "#8FAF9E"  # $accent2
+sage3 <- "#A7C7B5"  # $accent3
+ink   <- "#2F3E46"  # $body-color
+hot   <- "#B5483B"  # "look here" highlight
+slate <- "#3E6E8E"  # third group color (same hex as the sum symbol)
+grp_cols <- c(Coffee = sage, Placebo = hot, Control = slate)
+
+theme_deck <- function(base_size = 22) {
+  theme_minimal(base_size = base_size) +
+    theme(
+      panel.grid.minor = element_blank(),
+      panel.grid.major.x = element_blank(),
+      axis.title = element_text(color = ink),
+      axis.text = element_text(color = ink),
+      plot.title = element_text(color = ink, face = "bold"),
+      legend.position = "none"
+    )
+}
+
+# Formatting helpers so every number on a slide comes from the data.
+f2 <- function(x) formatC(x = x, format = "f", digits = 2)
+fp <- function(p) {
+  ifelse(test = p < .001, yes = "< .001",
+         no = paste("=", sub(pattern = "^0", replacement = "", x = sprintf(fmt = "%.3f", p))))
+}
+
+# ---- Example datasets (built by scripts/make_lec12_data.R) -------------
+coffee_levels <- c("Coffee", "Placebo", "Control")
+
+# Coffee Vol. 2: happiness (1-10), 30 people per condition
+coffee_happiness <- read_csv(file = "data/coffee_happiness.csv", show_col_types = FALSE) |>
+  mutate(condition = factor(x = condition, levels = coffee_levels))
+
+# Same three groups, built to show different amounts of spread
+coffee_variance <- read_csv(file = "data/coffee_variance.csv", show_col_types = FALSE) |>
+  mutate(condition = factor(x = condition, levels = coffee_levels))
+
+# Super Secret Limitless Drug: IQ, 100 people per group
+ssld_iq <- read_csv(file = "data/ssld_iq.csv", show_col_types = FALSE) |>
+  mutate(drug = factor(x = drug, levels = c("SSLD", "Placebo", "Nothing")))
+
+coffee_means <- tapply(X = coffee_happiness$happiness, INDEX = coffee_happiness$condition, FUN = mean)
+ssld_m   <- tapply(X = ssld_iq$iq, INDEX = ssld_iq$drug, FUN = mean)
+ssld_s   <- tapply(X = ssld_iq$iq, INDEX = ssld_iq$drug, FUN = sd)
+ssld_fit <- tidy(x = aov(formula = iq ~ drug, data = ssld_iq))
+ssld_row <- filter(.data = ssld_fit, term == "drug")
+ssld_err <- filter(.data = ssld_fit, term == "Residuals")
+apa_f <- sprintf(fmt = "F(%d, %d) = %s, p %s", ssld_row$df, ssld_err$df,
+                 f2(x = ssld_row$statistic), fp(p = ssld_row$p.value))
+```
+
 ## Recap
 
-### How Did We Get Here?
+### Two groups: the t-test
 
 ```{dot}
 graph {
+  fontname="Fira Sans"
   
-  node[shape = box, style = rounded]
+  node[shape = box, style = rounded, fontname="Fira Sans"]
   bgcolor="#E9F1EC"
   label="Independent Variable: \nCaffeine Content"
   labelloc="t"
@@ -53,12 +119,13 @@ graph {
 
 ## Recap
 
-### How Did We Get Here?
+### Three groups: ANOVA
 
 ```{dot}
 graph {
+  fontname="Fira Sans"
 
-  node[shape = box, style = rounded]
+  node[shape = box, style = rounded, fontname="Fira Sans"]
   bgcolor="#E9F1EC"
   label="Independent Variable \nCaffeine Content"
   labelloc="t"
@@ -102,7 +169,18 @@ graph {
 
 ## Analysis of Variance
 
-### ANOVA
+### What is an ANOVA?
+
+::: hero-def
+
+[ANOVA]{.term-pill}
+
+: A statistical method for comparing the means of **two or more groups** at once, by asking whether the variability *between* groups is large relative to the variability *within* groups.
+:::
+
+## Analysis of Variance
+
+### Same idea as the t-test, more groups
 
 ANOVA, like t-tests, compares the means of different groups to determine
 if they differ significantly from one another.
@@ -118,8 +196,9 @@ if they differ significantly from one another.
 ::: {.column width="50%"}
 ```{dot}
 graph {
+  fontname="Fira Sans"
 
-  node[shape = box, style = rounded]
+  node[shape = box, style = rounded, fontname="Fira Sans"]
   bgcolor="#E9F1EC"
   label="Independent Variable \nCaffeine Content"
   labelloc="t"
@@ -146,7 +225,9 @@ graph {
 :::
 :::::
 
-## ANOVA
+## Analysis of Variance
+
+### Three types
 
 There are 3 types of ANOVA:
 
@@ -163,14 +244,15 @@ There are 3 types of ANOVA:
   - Participants experience different levels of one IV and levels of
     another IV
 
-## ANOVA
+## Analysis of Variance
 
 ### Between and Within
 
 ```{dot}
 graph {
+  fontname="Fira Sans"
 
-  node[shape = box, style = rounded]
+  node[shape = box, style = rounded, fontname="Fira Sans"]
   center="t"
   bgcolor="#E9F1EC"
   label="ANOVA Types"
@@ -216,14 +298,15 @@ graph {
 }
 ```
 
-## ANOVA
+## Analysis of Variance
 
 ### Factorial (Multiple IV's)
 
 ```{dot}
 graph {
+  fontname="Fira Sans"
 
-  node [shape=box, style=rounded, fontname="Poppins"];
+  node [shape=box, style=rounded, fontname="Fira Sans"];
   bgcolor="#E9F1EC";
   labelloc="t";
   label="Factorial ANOVA (3 × 2 Design)";
@@ -273,6 +356,7 @@ graph {
   IV1_L2 -- C4;
   IV1_L3 -- C5;
   IV1_L3 -- C6;
+  IV2_L1 -- C1;
   IV2_L2 -- C2;
   IV2_L1 -- C3;
   IV2_L2 -- C4;
@@ -292,7 +376,7 @@ graph {
 
 ```
 
-## Between subjects ANOVA
+## Between-Subjects ANOVA
 
 ### Coffee Example Vol. 2
 
@@ -303,63 +387,71 @@ graph {
 > groups complete a survey to measure their happiness on a scale of `1`
 > to `10`.
 
-## Between subjects ANOVA
+## Between-Subjects ANOVA
 
 ### Coffee Example Vol. 2: Hypotheses
 
 Three groups (coffee, decaf, water), 30 people each, happiness rated 1 to 10.
 
-- What is $H_0$?
+:::::: columns
+::::: {.column width="50%"}
+::: {.callout-tip .nonincremental}
+## $H_0$
 
-  - $H_0: \mu_\text{Coffee} = \mu_\text{Placebo} = \mu_\text{Control}$
+$H_0: \mu_\text{Coffee} = \mu_\text{Placebo} = \mu_\text{Control}$
+:::
+:::::
 
-- What is $H_A$?
+::::: {.column width="50%"}
+::: {.callout-important .nonincremental}
+## $H_A$
 
-  - $H_A$: at least one group mean differs from the others
+At least one group mean differs from the others.
+:::
+:::::
+::::::
 
-  - ANOVA is an *omnibus* test: a significant $F$ says the means are not
-    all equal, not *which* ones differ.
+- ANOVA is an *omnibus* test: a significant $F$ says the means are not
+  all equal, not *which* ones differ.
 
-## Between subjects ANOVA
+## Between-Subjects ANOVA
 
 ### Coffee Example Vol. 2: Group Means
 
 Three groups (coffee, decaf, water), 30 people each, happiness rated 1 to 10.
 
-- The experimental group has a mean happiness score `8`
+- The experimental group has a mean happiness score `r f2(x = coffee_means[["Coffee"]])`
 
-- The placebo group mean happiness score `6`
+- The placebo group mean happiness score `r f2(x = coffee_means[["Placebo"]])`
 
-- The control group mean happiness score `5`
+- The control group mean happiness score `r f2(x = coffee_means[["Control"]])`
 
   - Is the group that drank coffee significantly happier than the other
     groups?
 
-## Coffee Example Vol. 2
+## Between-Subjects ANOVA
 
-### Visualize
+### Coffee Example Vol. 2: Visualize
 
 ```{r}
-#| label: coffee-example-vol-2
-library(dplyr)
-library(ggplot2)
-
-tibble(
-  group = c("Coffee","Decaf","Water"),
-  happy = c(8,6,5)
-) |> 
-  ggplot(mapping = aes(x = group, y = happy, fill = group)) + 
-  geom_col(color = "black") + 
-  theme_minimal() +
+#| label: coffee-means-plot
+#| fig-width: 10
+#| fig-height: 4.6
+coffee_happiness |>
+  summarise(happiness = mean(x = happiness), .by = condition) |>
+  ggplot(mapping = aes(x = condition, y = happiness, fill = condition)) +
+  geom_col(color = ink, width = 0.6) +
+  scale_fill_manual(values = grp_cols) +
+  theme_deck() +
   labs(
-    x = "\nCaffeine Content",
-    y = "Happiness Score\n",
+    x = "\nCondition",
+    y = "Mean happiness score\n"
   )
 ```
 
-## Coffee Example Vol. 2
+## Why Not Do More T-Tests?
 
-### Why Not Do More T-Tests?
+### Three comparisons
 
 - Recall that our $\alpha$ level is set at .05.\
   If we want to find out whether coffee affects happiness, we’d need
@@ -414,136 +506,96 @@ tibble(
 > intended 5%.
 
 ```{r}
-#| label: why-not-do-more-t-tests
-library(dplyr)
-library(broom)
-library(gt)
+#| label: pairwise-t-tests
+t1 <- t.test(formula = happiness ~ condition,
+             data = filter(.data = coffee_happiness, condition != "Control"),
+             var.equal = TRUE) |>
+  tidy()
 
-cof <- 
-  tibble(
-  condition = 
-    rep(x = c("Coffee","Placebo","Control"), 
-        each = 30),
-  score = c(rnorm(n = 30, mean = 8, sd = 1) |> round(digits = 0),
-            rnorm(n = 30, mean = 6, sd = 1) |> round(digits = 0),
-            rnorm(n = 30, mean = 5, sd = 1) |> round(digits = 0))
-  ) 
+t2 <- t.test(formula = happiness ~ condition,
+             data = filter(.data = coffee_happiness, condition != "Placebo"),
+             var.equal = TRUE) |>
+  tidy()
 
-t1 <- t.test(formula = score ~ condition,
-       data = cof |> 
-         filter(condition != "Control"), 
-       var.equal = TRUE) |> 
-  tidy() |> 
-  rename(
+t3 <- t.test(formula = happiness ~ condition,
+             data = filter(.data = coffee_happiness, condition != "Coffee"),
+             var.equal = TRUE) |>
+  tidy()
+
+bind_rows(Coffee_vs_Placebo = t1, Coffee_vs_Control = t2, Placebo_vs_Control = t3,
+          .id = "comparison") |>
+  transmute(
+    Comparison = gsub(pattern = "_", replacement = " ", x = comparison),
     Mean1 = estimate1,
-    Mean2 = estimate2
-  )
-
-t2 <- t.test(formula = score ~ condition,
-       data = cof |> 
-         filter(condition != "Placebo"), 
-       var.equal = TRUE) |> 
-  tidy() |> 
-  rename(
-    Mean1 = estimate1,
-    Mean2 = estimate2
-  )
-
-t3 <- t.test(formula = score ~ condition,
-       data = cof |> 
-         filter(condition != "Coffee"), 
-       var.equal = TRUE) |> 
-  tidy() |> 
-  rename(
-    Mean1 = estimate1,
-    Mean2 = estimate2
-  )
-
-
-t1 |> 
-  bind_rows(t2,t3) |> 
-  rename(
-    t = statistic,
+    Mean2 = estimate2,
     D = estimate,
-    p = p.value,
-    df = parameter
-  ) |> 
-  select(-method, -alternative) |> 
-  mutate(p = ifelse(test = p < .01, yes = "<.01", no = p)) |> 
-  gt() |> 
-  fmt_auto() |> 
-  cols_align(align = "center") |> 
-  opt_row_striping() |> 
+    t = statistic,
+    df = parameter,
+    p = ifelse(test = p.value < .001, yes = "<.001", no = f2(x = p.value))
+  ) |>
+  gt() |>
+  fmt_auto() |>
+  cols_align(align = "center") |>
+  opt_row_striping() |>
   tab_options(
-    table.width = pct(75),
+    table.width = pct(x = 75),
     table.font.size = 33,
     table.align = "left"
   )
-
 ```
 
-## Between subjects ANOVA
+## Between-Subjects ANOVA
 
-- Is the variance between the green, red, and blue dots greater than the
-  variance across all of the dots?
+### Between vs. within variability
+
+- Is the variance between the Coffee, Placebo, and Control dots greater
+  than the variance across all of the dots?
 
 - Is the variability between groups large enough, relative to the
   variability within groups, to suggest that group means truly differ?
 
 ```{r}
-#| label: between-subjects-anova
-#| fig-height: 4
-library(dplyr)
-library(gt)
-library(gtsummary)
-library(ggplot2)
-cof <- 
-  tibble(
-  condition = 
-    rep(x = c("Coffee","Placebo","Control"), 
-        each = 30),
-  score = c(rnorm(n = 30, mean = 7.5, sd = 1),
-            rnorm(n = 30, mean = 5, sd = 1),
-            rnorm(n = 30, mean = 5, sd = 2))
-  ) 
-
-cof |> 
-  ggplot(mapping = aes(x = condition, y = score, color = condition)) + 
-  geom_jitter(alpha = .25)  +
-  theme_minimal(
-    base_size = 20,
-    paper = "ghostwhite",
-    ink = "black") + 
+#| label: group-dots-plot
+#| fig-width: 11
+#| fig-height: 3.6
+coffee_variance |>
+  ggplot(mapping = aes(x = condition, y = score, color = condition)) +
+  geom_jitter(width = 0.15, height = 0, size = 2.5, alpha = 0.6) +
+  stat_summary(fun = mean, fun.min = mean, fun.max = mean,
+               geom = "errorbar", width = 0.5, color = ink, linewidth = 1) +
+  scale_color_manual(values = grp_cols) +
+  theme_deck() +
   labs(
     x = "\nCondition",
     y = "Score\n"
-  ) +
-  theme(
-    panel.grid.major = element_blank()
   )
 ```
 
-## Between subjects ANOVA
+## Between-Subjects ANOVA
 
-Is the variance between the green, red, and blue dots greater than the
-variance across all of the dots?
+### Group summaries
+
+Is the variance between the Coffee, Placebo, and Control dots greater
+than the variance across all of the dots?
 
 ```{r}
-#| label: between-subjects-anova-2
-cof |> 
-    tbl_summary(
-      by = "condition",
-      statistic = list(all_continuous() ~ "{mean} (var = {var}, sd = {sd})")
-      ) |> 
-  as_gt() |> 
-  opt_row_striping() |> 
+#| label: group-variance-table
+coffee_variance |>
+  tbl_summary(
+    by = "condition",
+    statistic = list(all_continuous() ~ "{mean} (var = {var}, sd = {sd})")
+  ) |>
+  as_gt() |>
+  opt_row_striping() |>
   tab_options(
-    table.width = pct(75),
+    table.width = pct(x = 75),
     table.font.size = 33
   )
 ```
 
-## Between subjects ANOVA
+## Between-Subjects ANOVA
+
+### Why "analysis of variance"?
 
 - If it's all about the means, why is it called Analysis of Variance?
 - To compare the means, we are analyzing two types of variance:
@@ -551,6 +603,8 @@ cof |>
 - Variance *between the groups (between group variance).*
 
 ## The F Statistic
+
+### Why F?
 
 - ANOVA produces what we call the F statistic.
 
@@ -560,6 +614,8 @@ cof |>
     ANOVA in the 1920s.
 
 ## Calculating F
+
+### The formula
 
 ::: callout-tip
 # ANOVA Formula
@@ -582,10 +638,10 @@ ANOVA looks at variance. To calculate the Variance:
 ::: callout-tip
 # Variance
 
-$\Large{s^2 = \frac{\sum(x-\bar{x})^2}{n-1}}$
+$\Large{\color{#7A5C99}{s^2} = \dfrac{\color{#3E6E8E}{\sum}(\boldsymbol{x}-\color{#B5483B}{\bar{x}})^2}{\color{#8A5A3C}{n}-1}}$
 :::
 
-- $\sum(x-\bar{x})^2$ means: subtract the mean from each score, square
+- $\color{#3E6E8E}{\sum}(\boldsymbol{x}-\color{#B5483B}{\bar{x}})^2$ means: subtract the mean from each score, square
   each result, then add them all up.
 
 - Divide by (degrees of freedom).
@@ -593,7 +649,9 @@ $\Large{s^2 = \frac{\sum(x-\bar{x})^2}{n-1}}$
   - **This is the variance**, but in ANOVA we also call it a Mean
     Squared (MS).
 
-## Calculating Sum of Squares (SS)
+## Calculating F
+
+### Sum of squares
 
 - $MS = \frac{SS}{df}$
 
@@ -601,7 +659,9 @@ $\Large{s^2 = \frac{\sum(x-\bar{x})^2}{n-1}}$
 
 - Divide the SS by the degrees of freedom.
 
-## Calculating Mean Squares (MS)
+## Calculating F
+
+### Two sums of squares
 
 - We will calculate a SS for the between group variance.
 
@@ -611,19 +671,23 @@ $\Large{s^2 = \frac{\sum(x-\bar{x})^2}{n-1}}$
 
   - How much variance in the data is from random error?
 
-## Between subjects ANOVA
+## Calculating F
+
+### What each SS captures
 
 - $SS_{B}$ = How much variance comes from the group differences?
 
 - $SS_{E}$ = How much variance is left over *within* the groups
   (random error)?
 
-## Sum of Squares: The Explicit Form
+## Calculating F
+
+### Sum of Squares: The Explicit Form
 
 ::: callout-tip
 # SS Formulas
 
-$SS_B = \sum_{j=1}^{k} n_j(\bar{x}_j - \bar{x}_\text{grand})^2 \qquad SS_E = \sum_{j=1}^{k}\sum_{i=1}^{n_j}(x_{ij} - \bar{x}_j)^2$
+$SS_B = \color{#3E6E8E}{\sum_{j=1}^{k}} \color{#8A5A3C}{n_j}(\color{#B5483B}{\bar{x}_j} - \color{#B5483B}{\bar{x}_\text{grand}})^2 \qquad SS_E = \color{#3E6E8E}{\sum_{j=1}^{k}\sum_{i=1}^{n_j}}(\boldsymbol{x_{ij}} - \color{#B5483B}{\bar{x}_j})^2$
 :::
 
 - $SS_B$: for each group, take its mean's distance from the grand mean,
@@ -632,7 +696,9 @@ $SS_B = \sum_{j=1}^{k} n_j(\bar{x}_j - \bar{x}_\text{grand})^2 \qquad SS_E = \su
 - $SS_E$: for every score, take its distance from its own group mean,
   square it, then add all the scores up.
 
-## Calculating Mean Squares (MS)
+## Calculating F
+
+### Mean squares
 
 $MS_B = \frac{SS_B}{df_B} \\ MS_E = \frac{SS_E}{df_E}$
 
@@ -656,6 +722,8 @@ $MS_B = \frac{SS_B}{df_B} \\ MS_E = \frac{SS_E}{df_E}$
 
 ## Degrees of Freedom
 
+### For a one-way ANOVA
+
 - Between Groups ($df_{B}$) = k - 1
 
 - Within Groups ($df_E$) = N - k
@@ -664,17 +732,23 @@ $MS_B = \frac{SS_B}{df_B} \\ MS_E = \frac{SS_E}{df_E}$
 
 - Total $df_{Total}$= N - 1
 
-## Calculating the Mean Squares (MS)
+## Calculating F
+
+### Mean squares, again
 
 - $MS_B = \frac{SS_B}{df_B}$
 
 - $MS_E = \frac{SS_E}{df_E}$
 
-## Calculating Between subjects anova
+## Calculating F
+
+### Putting it together
 
 - $\Large{F = \frac{MS_B}{MS_E}}$
 
-## Between subjects anova Example
+## Between-Subjects ANOVA Example
+
+### The SSLD study
 
 > Prof Brocker gives one group of `100` participants the
 > `Super Secret Limitless Drug`. He gives another group of `100`
@@ -689,25 +763,25 @@ $MS_B = \frac{SS_B}{df_B} \\ MS_E = \frac{SS_E}{df_E}$
 
 - What is the DV?
 
-## Between subjects ANOVA Example
+## Between-Subjects ANOVA Example
 
 ### Answers
 
 Prof Brocker's SSLD study: three groups of `100` (SSLD, placebo, nothing), then an IQ test.
 
-- What is the IV?
+::: {.callout-important .nonincremental}
+## Answer
 
-  - Drug Taken
+- **IV:** Drug Taken
 
-- How many levels does it have?
+- **Levels:** 3 \[SSLD, Placebo, Nothing\]
 
-  - 3 \[SSLD, Placebo, Nothing\]
+- **DV:** IQ Score
+:::
 
-- What is the DV?
+## Between-Subjects ANOVA Example
 
-  - IQ Score
-
-## Between subjects ANOVA Example
+### The SSLD study, again
 
 > Prof Brocker gives one group of `100` participants the
 > `Super Secret Limitless Drug`. He gives another group of `100`
@@ -717,6 +791,8 @@ Prof Brocker's SSLD study: three groups of `100` (SSLD, placebo, nothing), then 
 > IQ than the placebo and the control groups.
 
 ## Interpreting F
+
+### If there is no group difference
 
 $MS_B$ is made up of $MS_E$ + the theoretical difference between groups:
 
@@ -730,14 +806,17 @@ $MS_B$ is made up of $MS_E$ + the theoretical difference between groups:
 
 - $F = 1$
 
-## Interpreting f
+## Interpreting F
+
+### F below 1
 
 - When $F < 1$, it's not likely to be significant.
 
-## Interpreting f
+## Interpreting F
 
-The MS~BG~ is made up of the MS~Error~ + the theoretical difference
-between groups:
+### If there is a group difference
+
+$MS_B$ is made up of $MS_E$ + the theoretical difference between groups:
 
 - $MS_B = \text{group difference} + MS_E$
 
@@ -747,13 +826,21 @@ between groups:
 
 - $F = 1 + \frac{\text{Difference}}{MS_E}$, so $F > 1$
 
-## Hypothesis testing: ANOVA
+## Hypothesis Testing
+
+### The decision rule for ANOVA
+
+::: {.callout-tip .nonincremental}
+## Decide
 
 - $F \le 1$ = Fail to reject the Null Hypothesis
 
 - $F \gt 1$ = Refer to p-value, Reject the Null Hypothesis
+:::
 
 ## Reporting F
+
+### Reporting in terms of $H_0$
 
 > If asked to report findings in terms of the Null Hypothesis (H0), you
 > should report findings as:
@@ -763,6 +850,8 @@ between groups:
 - Fail to Reject $H_0$
 
 ## Reporting F
+
+### What to report
 
 If asked to report findings in general or for publication, you need to
 report 5 things:
@@ -779,15 +868,19 @@ report 5 things:
 
 ## Reporting F
 
-The group that took the SSLD (`M = 118.43`, `s = 15.2`) did not have
-significantly higher IQ than the placebo group (`M = 116.12`,
-`s = 14.8`) or the control group (`M = 114.20`, `s = 15.1`),
-`F(2, 297) = 1.98, p = .14`.
+### The APA results sentence
+
+> The group that took the [SSLD]{.hl} (M = `r f2(x = ssld_m[["SSLD"]])`, s = `r f2(x = ssld_s[["SSLD"]])`) did not have
+> significantly higher IQ than the [placebo group]{.hl} (M = `r f2(x = ssld_m[["Placebo"]])`,
+> s = `r f2(x = ssld_s[["Placebo"]])`) or the [control group]{.hl} (M = `r f2(x = ssld_m[["Nothing"]])`, s = `r f2(x = ssld_s[["Nothing"]])`),
+> [`r apa_f`]{.hl}.
 
 ## Reporting F
 
+### The plain-language statement
+
 > There was not a significant difference in IQ between the groups,
-> F(2, 297) = 1.98, p = .14.
+> `r apa_f`.
 
 ## Identifying Degrees of Freedom
 
@@ -822,8 +915,46 @@ significantly higher IQ than the placebo group (`M = 116.12`,
 
 ### Unequal Groups: Answer Key
 
+::: {.callout-important .nonincremental}
+## Answer
+
 - $k = 4$ groups, so $df_B = k-1 = 4-1 = 3$
 
 - $N = 10+12+14+9 = 45$ participants
 
 - $df_E = N-k = 45-4 = 41$
+:::
+
+## Terms to Know
+
+### The vocabulary for this lecture
+
+::::::: term-list
+::: fragment
+
+[Omnibus test]{.term-pill}
+
+: One test of whether the group means are not all equal. It does not say *which* groups differ.
+:::
+
+::: fragment
+
+[Familywise error rate]{.term-pill}
+
+: The chance of at least one false positive across several tests, $1 - (1 - \alpha)^k$. Three t-tests at $\alpha = .05$ give about 14%.
+:::
+
+::: fragment
+
+[Sum of squares and mean square]{.term-pill}
+
+: $SS$ adds up squared distances. Dividing by the degrees of freedom gives a variance, $MS = SS / df$.
+:::
+
+::: fragment
+
+[F statistic]{.term-pill}
+
+: Between-group over within-group variance, $F = MS_B / MS_E$. If $H_0$ is true, $F$ is about 1.
+:::
+:::::::
