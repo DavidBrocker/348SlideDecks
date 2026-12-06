@@ -951,29 +951,76 @@ and <em>within-group variance</em> (random variation).</p></li>
 </section>
 <section id="why-not-do-more-t-tests-3" class="slide level2">
 <h2>Why Not Do More T-Tests?</h2>
+<h3 id="lets-watch-it-happen">Let’s Watch It Happen</h3>
+<div class="codewindow r codewindow-dark">
+<p>familywise_simulation.R</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="at">seed =</span> <span class="dv">348</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>n_per_group <span class="ot">&lt;-</span> <span class="dv">30</span></span>
+<span id="cb1-3"><a aria-label="3"></a>n_studies   <span class="ot">&lt;-</span> <span class="dv">5000</span></span>
+<span id="cb1-4"><a aria-label="4"></a></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="co"># Three groups with the SAME true mean (H0 is true). How often is something "significant"?</span></span>
+<span id="cb1-6"><a aria-label="6"></a>one_study <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {</span>
+<span id="cb1-7"><a aria-label="7"></a>  y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="at">n =</span> <span class="dv">3</span> <span class="sc">*</span> n, <span class="at">mean =</span> <span class="dv">0</span>, <span class="at">sd =</span> <span class="dv">1</span>)</span>
+<span id="cb1-8"><a aria-label="8"></a>  g <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>), <span class="at">each =</span> n)</span>
+<span id="cb1-9"><a aria-label="9"></a>  p_ab <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="at">x =</span> y[g <span class="sc">==</span> <span class="st">"A"</span>], <span class="at">y =</span> y[g <span class="sc">==</span> <span class="st">"B"</span>], <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value</span>
+<span id="cb1-10"><a aria-label="10"></a>  p_ac <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="at">x =</span> y[g <span class="sc">==</span> <span class="st">"A"</span>], <span class="at">y =</span> y[g <span class="sc">==</span> <span class="st">"C"</span>], <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value</span>
+<span id="cb1-11"><a aria-label="11"></a>  p_bc <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="at">x =</span> y[g <span class="sc">==</span> <span class="st">"B"</span>], <span class="at">y =</span> y[g <span class="sc">==</span> <span class="st">"C"</span>], <span class="at">var.equal =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>p.value</span>
+<span id="cb1-12"><a aria-label="12"></a>  p_anova <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="at">object =</span> <span class="fu">aov</span>(<span class="at">formula =</span> y <span class="sc">~</span> g))[[<span class="dv">1</span>]][[<span class="st">"Pr(&gt;F)"</span>]][<span class="dv">1</span>]</span>
+<span id="cb1-13"><a aria-label="13"></a>  <span class="fu">c</span>(<span class="at">three_t_tests =</span> <span class="fu">min</span>(p_ab, p_ac, p_bc) <span class="sc">&lt;</span> .<span class="dv">05</span>, <span class="at">anova =</span> p_anova <span class="sc">&lt;</span> .<span class="dv">05</span>)</span>
+<span id="cb1-14"><a aria-label="14"></a>}</span>
+<span id="cb1-15"><a aria-label="15"></a></span>
+<span id="cb1-16"><a aria-label="16"></a>results <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="at">n =</span> n_studies, <span class="at">expr =</span> <span class="fu">one_study</span>(<span class="at">n =</span> n_per_group))</span>
+<span id="cb1-17"><a aria-label="17"></a><span class="fu">rowMeans</span>(<span class="at">x =</span> results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>three_t_tests         anova 
+       0.1180        0.0464 </code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="why-not-do-more-t-tests-4" class="slide level2">
+<h2>Why Not Do More T-Tests?</h2>
+<h3 id="what-the-simulation-shows">What the simulation shows</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="lec12_files/figure-revealjs/familywise-simulation-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="lec12_files/figure-revealjs/familywise-simulation-plot-1.png" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><p>Out of 5000 studies where nothing was going on, the three t-tests flagged a “difference” in <strong>11.8%</strong> of them. The single ANOVA flagged <strong>4.6%</strong>.</p></li>
+<li class="fragment"><p>The dashed line is the 5% we promised. The formula <span class="math inline">\(1 - (0.95)^3 = 14.3\%\)</span> treats the tests as independent. They share groups, so the simulated rate lands a bit lower, but still more than double the target.</p></li>
+</ul>
+</section>
+<section id="why-not-do-more-t-tests-5" class="slide level2">
+<h2>Why Not Do More T-Tests?</h2>
 <h3 id="the-takeaway">The Takeaway</h3>
 <blockquote>
 <p>ANOVA protects against this inflation by giving us one overall test of group differences (F-statistic), keeping our Type I error at the intended 5%.</p>
 </blockquote>
 <div class="cell">
 <div class="cell-output-display">
-<div id="oyliuptfkw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#oyliuptfkw table {
+<div id="zhwxgyecsp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#zhwxgyecsp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#oyliuptfkw thead, #oyliuptfkw tbody, #oyliuptfkw tfoot, #oyliuptfkw tr, #oyliuptfkw td, #oyliuptfkw th {
+#zhwxgyecsp thead, #zhwxgyecsp tbody, #zhwxgyecsp tfoot, #zhwxgyecsp tr, #zhwxgyecsp td, #zhwxgyecsp th {
   border-style: none;
 }
 
-#oyliuptfkw p {
+#zhwxgyecsp p {
   margin: 0;
   padding: 0;
 }
 
-#oyliuptfkw .gt_table {
+#zhwxgyecsp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -999,12 +1046,12 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-left-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_caption {
+#zhwxgyecsp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#oyliuptfkw .gt_title {
+#zhwxgyecsp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1016,7 +1063,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-bottom-width: 0;
 }
 
-#oyliuptfkw .gt_subtitle {
+#zhwxgyecsp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1028,7 +1075,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-top-width: 0;
 }
 
-#oyliuptfkw .gt_heading {
+#zhwxgyecsp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1040,13 +1087,13 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-right-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_bottom_border {
+#zhwxgyecsp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_col_headings {
+#zhwxgyecsp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1061,7 +1108,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-right-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_col_heading {
+#zhwxgyecsp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1081,7 +1128,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   overflow-x: hidden;
 }
 
-#oyliuptfkw .gt_column_spanner_outer {
+#zhwxgyecsp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1093,15 +1140,15 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 4px;
 }
 
-#oyliuptfkw .gt_column_spanner_outer:first-child {
+#zhwxgyecsp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#oyliuptfkw .gt_column_spanner_outer:last-child {
+#zhwxgyecsp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#oyliuptfkw .gt_column_spanner {
+#zhwxgyecsp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1113,11 +1160,11 @@ and <em>within-group variance</em> (random variation).</p></li>
   width: 100%;
 }
 
-#oyliuptfkw .gt_spanner_row {
+#zhwxgyecsp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#oyliuptfkw .gt_group_heading {
+#zhwxgyecsp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1143,7 +1190,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   text-align: left;
 }
 
-#oyliuptfkw .gt_empty_group_heading {
+#zhwxgyecsp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1158,15 +1205,15 @@ and <em>within-group variance</em> (random variation).</p></li>
   vertical-align: middle;
 }
 
-#oyliuptfkw .gt_from_md > :first-child {
+#zhwxgyecsp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#oyliuptfkw .gt_from_md > :last-child {
+#zhwxgyecsp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#oyliuptfkw .gt_row {
+#zhwxgyecsp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1185,7 +1232,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   overflow-x: hidden;
 }
 
-#oyliuptfkw .gt_stub {
+#zhwxgyecsp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1198,7 +1245,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#oyliuptfkw .gt_stub_row_group {
+#zhwxgyecsp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1212,15 +1259,15 @@ and <em>within-group variance</em> (random variation).</p></li>
   vertical-align: top;
 }
 
-#oyliuptfkw .gt_row_group_first td {
+#zhwxgyecsp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#oyliuptfkw .gt_row_group_first th {
+#zhwxgyecsp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#oyliuptfkw .gt_summary_row {
+#zhwxgyecsp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1230,16 +1277,16 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#oyliuptfkw .gt_first_summary_row {
+#zhwxgyecsp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_first_summary_row.thick {
+#zhwxgyecsp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#oyliuptfkw .gt_last_summary_row {
+#zhwxgyecsp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1249,7 +1296,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-bottom-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_grand_summary_row {
+#zhwxgyecsp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1259,7 +1306,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#oyliuptfkw .gt_first_grand_summary_row {
+#zhwxgyecsp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1269,7 +1316,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-top-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_last_grand_summary_row_top {
+#zhwxgyecsp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1279,11 +1326,11 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-bottom-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_striped {
+#zhwxgyecsp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#oyliuptfkw .gt_table_body {
+#zhwxgyecsp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1292,7 +1339,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-bottom-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_footnotes {
+#zhwxgyecsp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1306,7 +1353,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-right-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_footnote {
+#zhwxgyecsp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1315,7 +1362,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#oyliuptfkw .gt_sourcenotes {
+#zhwxgyecsp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1329,7 +1376,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-right-color: #D3D3D3;
 }
 
-#oyliuptfkw .gt_sourcenote {
+#zhwxgyecsp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1337,72 +1384,72 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#oyliuptfkw .gt_left {
+#zhwxgyecsp .gt_left {
   text-align: left;
 }
 
-#oyliuptfkw .gt_center {
+#zhwxgyecsp .gt_center {
   text-align: center;
 }
 
-#oyliuptfkw .gt_right {
+#zhwxgyecsp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#oyliuptfkw .gt_font_normal {
+#zhwxgyecsp .gt_font_normal {
   font-weight: normal;
 }
 
-#oyliuptfkw .gt_font_bold {
+#zhwxgyecsp .gt_font_bold {
   font-weight: bold;
 }
 
-#oyliuptfkw .gt_font_italic {
+#zhwxgyecsp .gt_font_italic {
   font-style: italic;
 }
 
-#oyliuptfkw .gt_super {
+#zhwxgyecsp .gt_super {
   font-size: 65%;
 }
 
-#oyliuptfkw .gt_footnote_marks {
+#zhwxgyecsp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#oyliuptfkw .gt_asterisk {
+#zhwxgyecsp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#oyliuptfkw .gt_indent_1 {
+#zhwxgyecsp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#oyliuptfkw .gt_indent_2 {
+#zhwxgyecsp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#oyliuptfkw .gt_indent_3 {
+#zhwxgyecsp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#oyliuptfkw .gt_indent_4 {
+#zhwxgyecsp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#oyliuptfkw .gt_indent_5 {
+#zhwxgyecsp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#oyliuptfkw .katex-display {
+#zhwxgyecsp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#oyliuptfkw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#zhwxgyecsp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1465,7 +1512,7 @@ and <em>within-group variance</em> (random variation).</p></li>
 <div class="cell-output-display">
 <div>
 <figure>
-<p><a href="lec12_files/figure-revealjs/group-dots-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="lec12_files/figure-revealjs/group-dots-plot-1.png" width="1056"></a></p>
+<p><a href="lec12_files/figure-revealjs/group-dots-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="lec12_files/figure-revealjs/group-dots-plot-1.png" width="1056"></a></p>
 </figure>
 </div>
 </div>
@@ -1477,23 +1524,23 @@ and <em>within-group variance</em> (random variation).</p></li>
 <p>Is the variance between the Coffee, Placebo, and Control dots greater than the variance across all of the dots?</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="jvimwjscaq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#jvimwjscaq table {
+<div id="imglassovc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#imglassovc table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#jvimwjscaq thead, #jvimwjscaq tbody, #jvimwjscaq tfoot, #jvimwjscaq tr, #jvimwjscaq td, #jvimwjscaq th {
+#imglassovc thead, #imglassovc tbody, #imglassovc tfoot, #imglassovc tr, #imglassovc td, #imglassovc th {
   border-style: none;
 }
 
-#jvimwjscaq p {
+#imglassovc p {
   margin: 0;
   padding: 0;
 }
 
-#jvimwjscaq .gt_table {
+#imglassovc .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1519,12 +1566,12 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-left-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_caption {
+#imglassovc .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#jvimwjscaq .gt_title {
+#imglassovc .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1536,7 +1583,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-bottom-width: 0;
 }
 
-#jvimwjscaq .gt_subtitle {
+#imglassovc .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1548,7 +1595,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-top-width: 0;
 }
 
-#jvimwjscaq .gt_heading {
+#imglassovc .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1560,13 +1607,13 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-right-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_bottom_border {
+#imglassovc .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_col_headings {
+#imglassovc .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1581,7 +1628,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-right-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_col_heading {
+#imglassovc .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1601,7 +1648,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   overflow-x: hidden;
 }
 
-#jvimwjscaq .gt_column_spanner_outer {
+#imglassovc .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1613,15 +1660,15 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 4px;
 }
 
-#jvimwjscaq .gt_column_spanner_outer:first-child {
+#imglassovc .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#jvimwjscaq .gt_column_spanner_outer:last-child {
+#imglassovc .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#jvimwjscaq .gt_column_spanner {
+#imglassovc .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1633,11 +1680,11 @@ and <em>within-group variance</em> (random variation).</p></li>
   width: 100%;
 }
 
-#jvimwjscaq .gt_spanner_row {
+#imglassovc .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#jvimwjscaq .gt_group_heading {
+#imglassovc .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1663,7 +1710,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   text-align: left;
 }
 
-#jvimwjscaq .gt_empty_group_heading {
+#imglassovc .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1678,15 +1725,15 @@ and <em>within-group variance</em> (random variation).</p></li>
   vertical-align: middle;
 }
 
-#jvimwjscaq .gt_from_md > :first-child {
+#imglassovc .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#jvimwjscaq .gt_from_md > :last-child {
+#imglassovc .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#jvimwjscaq .gt_row {
+#imglassovc .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1705,7 +1752,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   overflow-x: hidden;
 }
 
-#jvimwjscaq .gt_stub {
+#imglassovc .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1718,7 +1765,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#jvimwjscaq .gt_stub_row_group {
+#imglassovc .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1732,15 +1779,15 @@ and <em>within-group variance</em> (random variation).</p></li>
   vertical-align: top;
 }
 
-#jvimwjscaq .gt_row_group_first td {
+#imglassovc .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#jvimwjscaq .gt_row_group_first th {
+#imglassovc .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#jvimwjscaq .gt_summary_row {
+#imglassovc .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1750,16 +1797,16 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#jvimwjscaq .gt_first_summary_row {
+#imglassovc .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_first_summary_row.thick {
+#imglassovc .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#jvimwjscaq .gt_last_summary_row {
+#imglassovc .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1769,7 +1816,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-bottom-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_grand_summary_row {
+#imglassovc .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1779,7 +1826,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#jvimwjscaq .gt_first_grand_summary_row {
+#imglassovc .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1789,7 +1836,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-top-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_last_grand_summary_row_top {
+#imglassovc .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1799,11 +1846,11 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-bottom-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_striped {
+#imglassovc .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#jvimwjscaq .gt_table_body {
+#imglassovc .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1812,7 +1859,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-bottom-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_footnotes {
+#imglassovc .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1826,7 +1873,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-right-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_footnote {
+#imglassovc .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1835,7 +1882,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#jvimwjscaq .gt_sourcenotes {
+#imglassovc .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1849,7 +1896,7 @@ and <em>within-group variance</em> (random variation).</p></li>
   border-right-color: #D3D3D3;
 }
 
-#jvimwjscaq .gt_sourcenote {
+#imglassovc .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1857,72 +1904,72 @@ and <em>within-group variance</em> (random variation).</p></li>
   padding-right: 5px;
 }
 
-#jvimwjscaq .gt_left {
+#imglassovc .gt_left {
   text-align: left;
 }
 
-#jvimwjscaq .gt_center {
+#imglassovc .gt_center {
   text-align: center;
 }
 
-#jvimwjscaq .gt_right {
+#imglassovc .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#jvimwjscaq .gt_font_normal {
+#imglassovc .gt_font_normal {
   font-weight: normal;
 }
 
-#jvimwjscaq .gt_font_bold {
+#imglassovc .gt_font_bold {
   font-weight: bold;
 }
 
-#jvimwjscaq .gt_font_italic {
+#imglassovc .gt_font_italic {
   font-style: italic;
 }
 
-#jvimwjscaq .gt_super {
+#imglassovc .gt_super {
   font-size: 65%;
 }
 
-#jvimwjscaq .gt_footnote_marks {
+#imglassovc .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#jvimwjscaq .gt_asterisk {
+#imglassovc .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#jvimwjscaq .gt_indent_1 {
+#imglassovc .gt_indent_1 {
   text-indent: 5px;
 }
 
-#jvimwjscaq .gt_indent_2 {
+#imglassovc .gt_indent_2 {
   text-indent: 10px;
 }
 
-#jvimwjscaq .gt_indent_3 {
+#imglassovc .gt_indent_3 {
   text-indent: 15px;
 }
 
-#jvimwjscaq .gt_indent_4 {
+#imglassovc .gt_indent_4 {
   text-indent: 20px;
 }
 
-#jvimwjscaq .gt_indent_5 {
+#imglassovc .gt_indent_5 {
   text-indent: 25px;
 }
 
-#jvimwjscaq .katex-display {
+#imglassovc .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#jvimwjscaq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#imglassovc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2131,6 +2178,636 @@ N = 30<span class="gt_footnote_marks" style="white-space:nowrap;font-style:itali
 <li class="fragment"><span class="math inline">\(\Large{F = \frac{MS_B}{MS_E}}\)</span></li>
 </ul>
 </section>
+<section id="worked-example" class="slide level2">
+<h2>Worked Example</h2>
+<h3 id="nine-people-three-groups">Nine people, three groups</h3>
+<blockquote>
+<p>Nine people rate their happiness (1 to 10) after drinking coffee, decaf, or water. There are <code>3</code> people per group.</p>
+</blockquote>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Coffee</th>
+<th style="text-align: center;">Placebo</th>
+<th style="text-align: center;">Control</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Scores <span class="math inline">\(\boldsymbol{x}\)</span></td>
+<td style="text-align: center;">7, 8, 9</td>
+<td style="text-align: center;">4, 6, 8</td>
+<td style="text-align: center;">3, 4, 5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Group mean <span class="math inline">\(\color{#B5483B}{\bar{x}_j}\)</span></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Group size <span class="math inline">\(\color{#8A5A3C}{n_j}\)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment"><span class="math inline">\(k = 3\)</span> groups and <span class="math inline">\(N = 9\)</span> people. The grand mean <span class="math inline">\(\color{#B5483B}{\bar{x}_\text{grand}}\)</span> is the mean of all nine scores: <span class="math inline">\(\dfrac{8 + 6 + 4}{3} = 6\)</span>.</li>
+</ul>
+</section>
+<section id="worked-example-1" class="slide level2">
+<h2>Worked Example</h2>
+<h3 id="step-1-between-groups-ss">Step 1: Between-groups SS</h3>
+<p><span class="math display">\[SS_B = \color{#3E6E8E}{\sum_{j=1}^{k}} \color{#8A5A3C}{n_j}(\color{#B5483B}{\bar{x}_j} - \color{#B5483B}{\bar{x}_\text{grand}})^2 = 3(8-6)^2 + 3(6-6)^2 + 3(4-6)^2 = 12 + 0 + 12 = 24\]</span></p>
+<ul>
+<li class="fragment"><p>For each group: its mean’s distance from the grand mean, squared, times the group size. Then add the groups up.</p></li>
+<li class="fragment"><p><span class="math inline">\(df_B = k - 1 = 3 - 1 = 2\)</span>, so <span class="math inline">\(MS_B = \dfrac{SS_B}{df_B} = \dfrac{24}{2} = 12\)</span>.</p></li>
+</ul>
+</section>
+<section id="worked-example-2" class="slide level2">
+<h2>Worked Example</h2>
+<h3 id="step-2-within-groups-ss">Step 2: Within-groups SS</h3>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: left;">Distances from own group mean, squared</th>
+<th style="text-align: center;">Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Coffee</td>
+<td style="text-align: left;"><span class="math inline">\((7-8)^2 + (8-8)^2 + (9-8)^2 = 1 + 0 + 1\)</span></td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Placebo</td>
+<td style="text-align: left;"><span class="math inline">\((4-6)^2 + (6-6)^2 + (8-6)^2 = 4 + 0 + 4\)</span></td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Control</td>
+<td style="text-align: left;"><span class="math inline">\((3-4)^2 + (4-4)^2 + (5-4)^2 = 1 + 0 + 1\)</span></td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li class="fragment"><p><span class="math inline">\(SS_E = 2 + 8 + 2 = 12\)</span>. Every score’s distance from <em>its own</em> group mean, squared, added up.</p></li>
+<li class="fragment"><p><span class="math inline">\(df_E = N - k = 9 - 3 = 6\)</span>, so <span class="math inline">\(MS_E = \dfrac{SS_E}{df_E} = \dfrac{12}{6} = 2\)</span>.</p></li>
+</ul>
+</section>
+<section id="worked-example-3" class="slide level2">
+<h2>Worked Example</h2>
+<h3 id="step-3-f-and-a-check-in-r">Step 3: F, and a check in R</h3>
+<p><span class="math display">\[F = \frac{MS_B}{MS_E} = \frac{12}{2} = 6\]</span></p>
+<div class="codewindow r codewindow-dark">
+<p>tiny_anova.R</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>tiny <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="at">file =</span> <span class="st">"data/tiny_happiness.csv"</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="fu">summary</span>(<span class="at">object =</span> <span class="fu">aov</span>(<span class="at">formula =</span> happiness <span class="sc">~</span> condition, <span class="at">data =</span> tiny))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)  
+condition    2     24      12       6  0.037 *
+Residuals    6     12       2                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">R agrees with the hand calculation: <span class="math inline">\(SS_B = 24\)</span>, <span class="math inline">\(SS_E = 12\)</span>, <span class="math inline">\(F = 6\)</span>.</li>
+</ul>
+</section>
+<section id="worked-example-4" class="slide level2">
+<h2>Worked Example</h2>
+<h3 id="total-variability-splits-in-two">Total variability splits in two</h3>
+<p><span class="math display">\[SS_{Total} = \color{#3E6E8E}{\sum}(\boldsymbol{x} - \color{#B5483B}{\bar{x}_\text{grand}})^2 = SS_B + SS_E\]</span></p>
+<ul>
+<li class="fragment"><p>Every score’s distance from the grand mean, squared, added up. For our nine scores: <span class="math inline">\(1 + 4 + 9 + 4 + 0 + 4 + 9 + 4 + 1 = 36\)</span>.</p></li>
+<li class="fragment"><p><span class="math inline">\(SS_B + SS_E = 24 + 12 = 36\)</span>. The same split holds for degrees of freedom: <span class="math inline">\(df_{Total} = N - 1 = 8 = 2 + 6\)</span>.</p></li>
+<li class="fragment"><p>Plain English: the total scatter in the data is made of scatter <em>between</em> groups (the treatment) plus scatter <em>within</em> groups (error).</p></li>
+</ul>
+</section>
+<section id="worked-example-5" class="slide level2">
+<h2>Worked Example</h2>
+<h3 id="the-anova-summary-table">The ANOVA summary table</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div id="kzgcigngpw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#kzgcigngpw table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#kzgcigngpw thead, #kzgcigngpw tbody, #kzgcigngpw tfoot, #kzgcigngpw tr, #kzgcigngpw td, #kzgcigngpw th {
+  border-style: none;
+}
+
+#kzgcigngpw p {
+  margin: 0;
+  padding: 0;
+}
+
+#kzgcigngpw .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: 0;
+  margin-right: auto;
+  color: #333333;
+  font-size: 30px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: 80%;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#kzgcigngpw .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#kzgcigngpw .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#kzgcigngpw .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#kzgcigngpw .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#kzgcigngpw .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#kzgcigngpw .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#kzgcigngpw .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#kzgcigngpw .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#kzgcigngpw .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#kzgcigngpw .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#kzgcigngpw .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#kzgcigngpw .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#kzgcigngpw .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#kzgcigngpw .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kzgcigngpw .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#kzgcigngpw .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#kzgcigngpw .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#kzgcigngpw .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kzgcigngpw .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#kzgcigngpw .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kzgcigngpw .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#kzgcigngpw .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kzgcigngpw .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#kzgcigngpw .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#kzgcigngpw .gt_left {
+  text-align: left;
+}
+
+#kzgcigngpw .gt_center {
+  text-align: center;
+}
+
+#kzgcigngpw .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#kzgcigngpw .gt_font_normal {
+  font-weight: normal;
+}
+
+#kzgcigngpw .gt_font_bold {
+  font-weight: bold;
+}
+
+#kzgcigngpw .gt_font_italic {
+  font-style: italic;
+}
+
+#kzgcigngpw .gt_super {
+  font-size: 65%;
+}
+
+#kzgcigngpw .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#kzgcigngpw .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#kzgcigngpw .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#kzgcigngpw .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#kzgcigngpw .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#kzgcigngpw .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#kzgcigngpw .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#kzgcigngpw .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#kzgcigngpw div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top" style="width:100%;" data-quarto-bootstrap="false">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="gt_col_headings header">
+<th id="Source" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Source</th>
+<th id="SS" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">SS</th>
+<th id="df" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">df</th>
+<th id="MS" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">MS</th>
+<th id="F" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">F</th>
+<th id="p" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">p</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_center" headers="Source">Between groups</td>
+<td class="gt_row gt_center" headers="SS">24.0</td>
+<td class="gt_row gt_center" headers="df">2</td>
+<td class="gt_row gt_center" headers="MS">12.0</td>
+<td class="gt_row gt_center" headers="F">6.0</td>
+<td class="gt_row gt_center" headers="p">0.037</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_center gt_striped" headers="Source">Within groups (error)</td>
+<td class="gt_row gt_center gt_striped" headers="SS">12.0</td>
+<td class="gt_row gt_center gt_striped" headers="df">6</td>
+<td class="gt_row gt_center gt_striped" headers="MS">2.0</td>
+<td class="gt_row gt_center gt_striped" headers="F"><br>
+</td>
+<td class="gt_row gt_center gt_striped" headers="p"><br>
+</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_center" headers="Source">Total</td>
+<td class="gt_row gt_center" headers="SS">36.0</td>
+<td class="gt_row gt_center" headers="df">8</td>
+<td class="gt_row gt_center" headers="MS"><br>
+</td>
+<td class="gt_row gt_center" headers="F"><br>
+</td>
+<td class="gt_row gt_center" headers="p"><br>
+</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">Each row is <span class="math inline">\(SS\)</span>, <span class="math inline">\(df\)</span>, then <span class="math inline">\(MS = SS / df\)</span>. Only the between row has an <span class="math inline">\(F\)</span> and a <span class="math inline">\(p\)</span>.</li>
+</ul>
+</section>
 <section id="between-subjects-anova-example" class="slide level2">
 <h2>Between-Subjects ANOVA Example</h2>
 <h3 id="the-ssld-study">The SSLD study</h3>
@@ -2215,16 +2892,41 @@ N = 30<span class="gt_footnote_marks" style="white-space:nowrap;font-style:itali
 </div>
 </div>
 </section>
+<section id="between-subjects-anova-7" class="slide level2 scrollable">
+<h2>Between-Subjects ANOVA</h2>
+<h3 id="assumptions">Assumptions</h3>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Assumptions</strong></p>
+</div>
+<div class="callout-content">
+<ol type="1">
+<li><strong>DV is continuous</strong> (interval or ratio scale).</li>
+<li><strong>Observations are independent:</strong> each person is in exactly one group.</li>
+<li><strong>Normality:</strong> scores in each group are roughly normal (or the groups are large enough for the CLT).</li>
+<li><strong>Homogeneity of variance:</strong> the groups have similar spread, so pooling them into one <span class="math inline">\(MS_E\)</span> is fair.</li>
+</ol>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">A quick check on the last one: compare the group SDs. If the largest is more than about twice the smallest, be cautious (Levene’s test checks this formally).</li>
+</ul>
+</section>
 <section id="running-anova-in-r" class="slide level2">
 <h2>Running ANOVA in R</h2>
 <h3 id="the-ssld-study-1">The SSLD study</h3>
 <div class="codewindow r codewindow-dark">
 <p>ssld_anova.R</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>ssld <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="at">file =</span> <span class="st">"data/ssld_iq.csv"</span>)</span>
-<span id="cb1-2"><a aria-label="2"></a></span>
-<span id="cb1-3"><a aria-label="3"></a>ssld_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(<span class="at">formula =</span> iq <span class="sc">~</span> drug, <span class="at">data =</span> ssld)</span>
-<span id="cb1-4"><a aria-label="4"></a><span class="fu">summary</span>(<span class="at">object =</span> ssld_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>ssld <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="at">file =</span> <span class="st">"data/ssld_iq.csv"</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a></span>
+<span id="cb5-3"><a aria-label="3"></a>ssld_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(<span class="at">formula =</span> iq <span class="sc">~</span> drug, <span class="at">data =</span> ssld)</span>
+<span id="cb5-4"><a aria-label="4"></a><span class="fu">summary</span>(<span class="at">object =</span> ssld_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             Df Sum Sq Mean Sq F value Pr(&gt;F)
 drug          2    897   448.6   1.984  0.139
@@ -2240,6 +2942,70 @@ Residuals   297  67133   226.0               </code></pre>
 <li class="fragment"><p><strong><code>drug</code> row</strong> is the between-groups line: <span class="math inline">\(df_B = k - 1 = 3 - 1 = 2\)</span>. <strong><code>Residuals</code></strong> is the within-groups (error) line: <span class="math inline">\(df_E = N - k = 300 - 3 = 297\)</span>.</p></li>
 <li class="fragment"><p><span class="math inline">\(MS_B = \dfrac{SS_B}{df_B} = \dfrac{897.14}{2} = 448.57\)</span> and <span class="math inline">\(MS_E = \dfrac{SS_E}{df_E} = \dfrac{67133.37}{297} = 226.04\)</span></p></li>
 <li class="fragment"><p><span class="math inline">\(F = \dfrac{MS_B}{MS_E} = \dfrac{448.57}{226.04} = 1.98\)</span>. The <code>Pr(&gt;F)</code> column is the p-value, the area beyond that <span class="math inline">\(F\)</span> in the <span class="math inline">\(F\)</span> distribution with (2, 297) df.</p></li>
+</ul>
+</section>
+<section id="the-f-distribution" class="slide level2">
+<h2>The F Distribution</h2>
+<h3 id="turning-f-into-a-p-value">Turning F into a p-value</h3>
+<div class="codewindow r codewindow-dark">
+<p>f_distribution.R</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>f_obs <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="at">object =</span> ssld_aov)[[<span class="dv">1</span>]][[<span class="st">"F value"</span>]][<span class="dv">1</span>]</span>
+<span id="cb7-2"><a aria-label="2"></a>df_b  <span class="ot">&lt;-</span> <span class="dv">2</span>      <span class="co"># k - 1</span></span>
+<span id="cb7-3"><a aria-label="3"></a>df_e  <span class="ot">&lt;-</span> <span class="dv">297</span>    <span class="co"># N - k</span></span>
+<span id="cb7-4"><a aria-label="4"></a></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="co"># Area to the right of our F: the p-value</span></span>
+<span id="cb7-6"><a aria-label="6"></a><span class="fu">pf</span>(<span class="at">q =</span> f_obs, <span class="at">df1 =</span> df_b, <span class="at">df2 =</span> df_e, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1392699</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="co"># The F we would need to beat at alpha = .05</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="fu">qf</span>(<span class="at">p =</span> <span class="fl">0.95</span>, <span class="at">df1 =</span> df_b, <span class="at">df2 =</span> df_e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 3.026153</code></pre>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">Our <span class="math inline">\(F\)</span> (<span class="math inline">\(1.98\)</span>) is smaller than the critical value, so the result is not significant.</li>
+</ul>
+</section>
+<section id="the-f-distribution-1" class="slide level2">
+<h2>The F Distribution</h2>
+<h3 id="where-our-f-lands">Where our F lands</h3>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="lec12_files/figure-revealjs/f-distribution-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="lec12_files/figure-revealjs/f-distribution-plot-1.png" width="1056"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">The shaded area to the right of our <span class="math inline">\(F\)</span> is the p-value (<span class="math inline">\(p\)</span> = .139). The critical value always sits above 1, which is why <span class="math inline">\(F \le 1\)</span> can never be significant.</li>
+</ul>
+</section>
+<section id="effect-size" class="slide level2">
+<h2>Effect Size</h2>
+<h3 id="eta-squared">Eta squared</h3>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Eta Squared</strong></p>
+</div>
+<div class="callout-content">
+<p><span class="math inline">\(\eta^2 = \dfrac{SS_B}{SS_{Total}} = \dfrac{SS_B}{SS_B + SS_E}\)</span></p>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><p>The proportion of all the variability in the scores that is explained by group membership.</p></li>
+<li class="fragment"><p>SSLD: <span class="math inline">\(\eta^2 = \dfrac{897.14}{897.14 + 67133.37} = .013\)</span>, about 1% of the variability in IQ.</p></li>
+<li class="fragment"><p>Rough benchmarks: <span class="math inline">\(.01\)</span> small, <span class="math inline">\(.06\)</span> medium, <span class="math inline">\(.14\)</span> large. Like Cohen’s <span class="math inline">\(d\)</span> for a t-test, it says how big the effect is, not just whether it is significant.</p></li>
 </ul>
 </section>
 <section id="reporting-f" class="slide level2">
@@ -2278,6 +3044,52 @@ Residuals   297  67133   226.0               </code></pre>
 <blockquote>
 <p>There was not a significant difference in IQ between the groups, F(2, 297) = 1.98, p = .139.</p>
 </blockquote>
+</section>
+<section id="when-f-is-significant" class="slide level2">
+<h2>When F Is Significant</h2>
+<h3 id="coffee-the-omnibus-test">Coffee: the omnibus test</h3>
+<div class="codewindow r codewindow-dark">
+<p>coffee_anova.R</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>coffee_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(<span class="at">formula =</span> happiness <span class="sc">~</span> condition, <span class="at">data =</span> coffee_happiness)</span>
+<span id="cb11-2"><a aria-label="2"></a><span class="fu">summary</span>(<span class="at">object =</span> coffee_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)    
+condition    2    140    70.0   78.08 &lt;2e-16 ***
+Residuals   87     78     0.9                   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><span class="math inline">\(F\)</span> is large and <span class="math inline">\(p\)</span> is tiny, so we reject <span class="math inline">\(H_0\)</span>: the means are not all equal. But <em>which</em> ones differ?</li>
+</ul>
+</section>
+<section id="when-f-is-significant-1" class="slide level2">
+<h2>When F Is Significant</h2>
+<h3 id="which-means-differ-tukeys-hsd">Which means differ? Tukey’s HSD</h3>
+<div class="codewindow r codewindow-dark">
+<p>coffee_tukey.R</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">TukeyHSD</span>(<span class="at">x =</span> coffee_aov, <span class="at">which =</span> <span class="st">"condition"</span>, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = happiness ~ condition, data = coffee_happiness)
+
+$condition
+                diff       lwr        upr     p adj
+Placebo-Coffee    -2 -2.582956 -1.4170442 0.0000000
+Control-Coffee    -3 -3.582956 -2.4170442 0.0000000
+Control-Placebo   -1 -1.582956 -0.4170442 0.0002804</code></pre>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><strong><code>diff</code></strong> is the second mean minus the first, <strong><code>lwr</code></strong> and <strong><code>upr</code></strong> bound a 95% interval, and <strong><code>p adj</code></strong> adjusts for three comparisons, keeping the familywise error rate at 5%.</li>
+</ul>
 </section>
 <section id="identifying-degrees-of-freedom" class="slide level2">
 <h2>Identifying Degrees of Freedom</h2>
@@ -2329,9 +3141,99 @@ Residuals   297  67133   226.0               </code></pre>
 </div>
 </div>
 </section>
+<section id="practice" class="slide level2 scrollable">
+<h2>Practice</h2>
+<h3 id="study-methods-your-tasks">Study methods: your tasks</h3>
+<blockquote>
+<p>A researcher compares three study methods (flashcards, rereading, and practice testing) on exam performance. <code>15</code> students were randomly assigned to each method. The data are in <code>practice_study_methods.csv</code>.</p>
+</blockquote>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Your tasks</strong></p>
+</div>
+<div class="callout-content">
+<ol type="1">
+<li>Name the IV, its levels, and the DV. State <span class="math inline">\(H_0\)</span>.</li>
+<li>Run the ANOVA in R. Report <span class="math inline">\(F(df_B, df_E)\)</span> and the p-value.</li>
+<li>Compute <span class="math inline">\(\eta^2\)</span>.</li>
+<li>If <span class="math inline">\(F\)</span> is significant, run Tukey’s HSD and say which methods differ.</li>
+<li>Write the results in APA style.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="practice-1" class="slide level2">
+<h2>Practice</h2>
+<h3 id="study-methods-answer-key-anova">Study methods: answer key (ANOVA)</h3>
+<div class="codewindow r codewindow-dark">
+<p>study_methods_anova.R</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>study <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="at">file =</span> <span class="st">"data/practice_study_methods.csv"</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a></span>
+<span id="cb15-3"><a aria-label="3"></a>study_aov <span class="ot">&lt;-</span> <span class="fu">aov</span>(<span class="at">formula =</span> exam_score <span class="sc">~</span> method, <span class="at">data =</span> study)</span>
+<span id="cb15-4"><a aria-label="4"></a><span class="fu">summary</span>(<span class="at">object =</span> study_aov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Df Sum Sq Mean Sq F value Pr(&gt;F)   
+method       2   1030   515.2   8.044 0.0011 **
+Residuals   42   2690    64.0                  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>ss <span class="ot">&lt;-</span> <span class="fu">summary</span>(<span class="at">object =</span> study_aov)[[<span class="dv">1</span>]][[<span class="st">"Sum Sq"</span>]]</span>
+<span id="cb17-2"><a aria-label="2"></a>eta_sq <span class="ot">&lt;-</span> ss[<span class="dv">1</span>] <span class="sc">/</span> <span class="fu">sum</span>(ss)</span>
+<span id="cb17-3"><a aria-label="3"></a>eta_sq</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2769659</code></pre>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment"><strong>IV:</strong> study method (3 levels). <strong>DV:</strong> exam score. <span class="math inline">\(H_0: \mu_\text{Flashcards} = \mu_\text{Rereading} = \mu_\text{PracticeTesting}\)</span>.</li>
+</ul>
+</section>
+<section id="practice-2" class="slide level2">
+<h2>Practice</h2>
+<h3 id="study-methods-answer-key-post-hoc-and-apa">Study methods: answer key (post hoc and APA)</h3>
+<div class="codewindow r codewindow-dark">
+<p>study_methods_tukey.R</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a><span class="fu">TukeyHSD</span>(<span class="at">x =</span> study_aov, <span class="at">which =</span> <span class="st">"method"</span>, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = exam_score ~ method, data = study)
+
+$method
+                                 diff        lwr       upr     p adj
+PracticeTesting-Flashcards   9.006667   1.906904 16.106430 0.0099291
+Rereading-Flashcards        -1.993333  -9.093096  5.106430 0.7751446
+Rereading-PracticeTesting  -11.000000 -18.099763 -3.900237 0.0014603</code></pre>
+</div>
+</div>
+</div>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>APA</strong></p>
+</div>
+<div class="callout-content">
+<p>Exam scores differed by study method, F(2, 42) = 8.04, p = .001, <span class="math inline">\(\eta^2 = .28\)</span>. Practice testing (M = 82.00, s = 8.00) outperformed flashcards (M = 72.99, s = 8.01) and rereading (M = 71.00, s = 8.01), while flashcards and rereading did not differ.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="terms-to-know" class="slide level2">
 <h2>Terms to Know</h2>
-<h3 id="the-vocabulary-for-this-lecture">The vocabulary for this lecture</h3>
+<h3 id="the-vocabulary-part-1">The vocabulary, part 1</h3>
 <div class="term-list">
 <div class="fragment">
 <dl>
@@ -2362,6 +3264,36 @@ The chance of at least one false positive across several tests, <span class="mat
 <dt class="fragment"><span class="term-pill">F statistic</span></dt>
 <dd class="fragment">
 Between-group over within-group variance, <span class="math inline">\(F = MS_B / MS_E\)</span>. If <span class="math inline">\(H_0\)</span> is true, <span class="math inline">\(F\)</span> is about 1.
+</dd>
+</dl>
+</div>
+</div>
+</section>
+<section id="terms-to-know-1" class="slide level2">
+<h2>Terms to Know</h2>
+<h3 id="the-vocabulary-part-2">The vocabulary, part 2</h3>
+<div class="term-list">
+<div class="fragment">
+<dl>
+<dt class="fragment"><span class="term-pill">Eta squared <span class="math inline">\(\eta^2\)</span></span></dt>
+<dd class="fragment">
+The proportion of total variability explained by group membership, <span class="math inline">\(\eta^2 = SS_B / SS_{Total}\)</span>. An effect size for ANOVA.
+</dd>
+</dl>
+</div>
+<div class="fragment">
+<dl>
+<dt class="fragment"><span class="term-pill">Post hoc test</span></dt>
+<dd class="fragment">
+A follow-up comparison of pairs of means after a significant <span class="math inline">\(F\)</span>. Tukey’s HSD adjusts for the number of comparisons.
+</dd>
+</dl>
+</div>
+<div class="fragment">
+<dl>
+<dt class="fragment"><span class="term-pill">Homogeneity of variance</span></dt>
+<dd class="fragment">
+The assumption that every group has about the same spread, so a single pooled <span class="math inline">\(MS_E\)</span> is a fair summary.
 </dd>
 </dl>
 </div>

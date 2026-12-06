@@ -4,11 +4,15 @@
 # Usage (from the repo root):
 #   Rscript scripts/make_lec12_data.R
 #
-# Writes three CSVs to lec12/data/:
+# Writes five CSVs to lec12/data/:
 #   coffee_happiness.csv   3 groups x 30, happiness 1-10 (whole numbers), means exactly 8 / 6 / 5
 #   coffee_variance.csv    3 groups x 30, means 7.5 / 5 / 5 and SDs 1 / 1 / 2 (the variance picture)
 #   ssld_iq.csv            3 groups x 100, IQ, matches the "Reporting F" slide: M and SD per group,
 #                          F(2, 297) = 1.98, p = .14
+#   tiny_happiness.csv     3 groups x 3, typed by hand for the by-hand SS example
+#                          (SS_B = 24, SS_E = 12, F = 6)
+#   practice_study_methods.csv  3 groups x 15, exam scores for the practice problem
+#                          (means 73 / 71 / 82, SD 8)
 
 library(dplyr)
 library(tibble)
@@ -63,10 +67,31 @@ ssld_iq <- tibble(
                    exact(n = 100, mean = 114.20, sd = 15.1)), digits = 2)
 )
 
+# 4. By-hand example: small enough to compute SS on a slide ------------------
+tiny_happiness <- tibble(
+  condition = factor(x = rep(x = c("Coffee", "Placebo", "Control"), each = 3),
+                     levels = c("Coffee", "Placebo", "Control")),
+  happiness = c(7, 8, 9,
+                4, 6, 8,
+                3, 4, 5)
+)
+
+# 5. Practice problem: study methods and exam performance ---------------------
+set.seed(seed = 1204)
+practice_study_methods <- tibble(
+  method = factor(x = rep(x = c("Flashcards", "Rereading", "PracticeTesting"), each = 15),
+                  levels = c("Flashcards", "Rereading", "PracticeTesting")),
+  exam_score = round(x = c(exact(n = 15, mean = 73, sd = 8),
+                           exact(n = 15, mean = 71, sd = 8),
+                           exact(n = 15, mean = 82, sd = 8)), digits = 1)
+)
+
 dir.create(path = "lec12/data", showWarnings = FALSE)
 write_csv(x = coffee_happiness, file = "lec12/data/coffee_happiness.csv")
 write_csv(x = coffee_variance,  file = "lec12/data/coffee_variance.csv")
 write_csv(x = ssld_iq,          file = "lec12/data/ssld_iq.csv")
+write_csv(x = tiny_happiness,   file = "lec12/data/tiny_happiness.csv")
+write_csv(x = practice_study_methods, file = "lec12/data/practice_study_methods.csv")
 
 # Check each file against what the deck says --------------------------------
 describe <- function(d, y, g) {
@@ -76,7 +101,9 @@ describe <- function(d, y, g) {
 }
 for (spec in list(list(coffee_happiness, "happiness", "condition"),
                   list(coffee_variance,  "score",     "condition"),
-                  list(ssld_iq,          "iq",        "drug"))) {
+                  list(ssld_iq,          "iq",        "drug"),
+                  list(tiny_happiness,   "happiness", "condition"),
+                  list(practice_study_methods, "exam_score", "method"))) {
   d <- spec[[1]]; y <- spec[[2]]; g <- spec[[3]]
   print(describe(d = d, y = y, g = g))
   print(summary(object = aov(formula = as.formula(paste(y, "~", g)), data = d)))

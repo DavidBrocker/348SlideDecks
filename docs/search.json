@@ -3382,7 +3382,7 @@
     "href": "lec12/lec12.html#why-not-do-more-t-tests-3",
     "title": "Analysis of Variance",
     "section": "Why Not Do More T-Tests?",
-    "text": "Why Not Do More T-Tests?\nThe Takeaway\n\nANOVA protects against this inflation by giving us one overall test of group differences (F-statistic), keeping our Type I error at the intended 5%.\n\n\n\n\n\n\n\n\n\nComparison\nMean1\nMean2\nD\nt\ndf\np\n\n\n\n\nCoffee vs Placebo\n8 \n6 \n2 \n 8.181\n58 \n&lt;.001\n\n\nCoffee vs Control\n8 \n5 \n3 \n12.772\n58 \n&lt;.001\n\n\nPlacebo vs Control\n6 \n5 \n1 \n 3.942\n58 \n&lt;.001"
+    "text": "Why Not Do More T-Tests?\nLet’s Watch It Happen\n\nfamilywise_simulation.R\n\nset.seed(seed = 348)\nn_per_group &lt;- 30\nn_studies   &lt;- 5000\n\n# Three groups with the SAME true mean (H0 is true). How often is something \"significant\"?\none_study &lt;- function(n) {\n  y &lt;- rnorm(n = 3 * n, mean = 0, sd = 1)\n  g &lt;- rep(x = c(\"A\", \"B\", \"C\"), each = n)\n  p_ab &lt;- t.test(x = y[g == \"A\"], y = y[g == \"B\"], var.equal = TRUE)$p.value\n  p_ac &lt;- t.test(x = y[g == \"A\"], y = y[g == \"C\"], var.equal = TRUE)$p.value\n  p_bc &lt;- t.test(x = y[g == \"B\"], y = y[g == \"C\"], var.equal = TRUE)$p.value\n  p_anova &lt;- summary(object = aov(formula = y ~ g))[[1]][[\"Pr(&gt;F)\"]][1]\n  c(three_t_tests = min(p_ab, p_ac, p_bc) &lt; .05, anova = p_anova &lt; .05)\n}\n\nresults &lt;- replicate(n = n_studies, expr = one_study(n = n_per_group))\nrowMeans(x = results)\n\nthree_t_tests         anova \n       0.1180        0.0464"
   },
   {
     "objectID": "lec12/lec12.html#between-subjects-anova-3",
@@ -5931,7 +5931,7 @@
     "href": "lec12/lec12.html#terms-to-know",
     "title": "Analysis of Variance",
     "section": "Terms to Know",
-    "text": "Terms to Know\nThe vocabulary for this lecture\n\n\n\nOmnibus test\n\nOne test of whether the group means are not all equal. It does not say which groups differ.\n\n\n\n\n\nFamilywise error rate\n\nThe chance of at least one false positive across several tests, \\(1 - (1 - \\alpha)^k\\). Three t-tests at \\(\\alpha = .05\\) give about 14%.\n\n\n\n\n\nSum of squares and mean square\n\n\\(SS\\) adds up squared distances. Dividing by the degrees of freedom gives a variance, \\(MS = SS / df\\).\n\n\n\n\n\nF statistic\n\nBetween-group over within-group variance, \\(F = MS_B / MS_E\\). If \\(H_0\\) is true, \\(F\\) is about 1."
+    "text": "Terms to Know\nThe vocabulary, part 1\n\n\n\nOmnibus test\n\nOne test of whether the group means are not all equal. It does not say which groups differ.\n\n\n\n\n\nFamilywise error rate\n\nThe chance of at least one false positive across several tests, \\(1 - (1 - \\alpha)^k\\). Three t-tests at \\(\\alpha = .05\\) give about 14%.\n\n\n\n\n\nSum of squares and mean square\n\n\\(SS\\) adds up squared distances. Dividing by the degrees of freedom gives a variance, \\(MS = SS / df\\).\n\n\n\n\n\nF statistic\n\nBetween-group over within-group variance, \\(F = MS_B / MS_E\\). If \\(H_0\\) is true, \\(F\\) is about 1."
   },
   {
     "objectID": "lec12/lec12.html#running-anova-in-r",
@@ -5946,5 +5946,131 @@
     "title": "Analysis of Variance",
     "section": "Running ANOVA in R",
     "text": "Running ANOVA in R\nWhere each number comes from\n\ndrug row is the between-groups line: \\(df_B = k - 1 = 3 - 1 = 2\\). Residuals is the within-groups (error) line: \\(df_E = N - k = 300 - 3 = 297\\).\n\\(MS_B = \\dfrac{SS_B}{df_B} = \\dfrac{897.14}{2} = 448.57\\) and \\(MS_E = \\dfrac{SS_E}{df_E} = \\dfrac{67133.37}{297} = 226.04\\)\n\\(F = \\dfrac{MS_B}{MS_E} = \\dfrac{448.57}{226.04} = 1.98\\). The Pr(&gt;F) column is the p-value, the area beyond that \\(F\\) in the \\(F\\) distribution with (2, 297) df."
+  },
+  {
+    "objectID": "lec12/lec12.html#why-not-do-more-t-tests-4",
+    "href": "lec12/lec12.html#why-not-do-more-t-tests-4",
+    "title": "Analysis of Variance",
+    "section": "Why Not Do More T-Tests?",
+    "text": "Why Not Do More T-Tests?\nWhat the simulation shows\n\n\n\n\n\n\n\n\n\n\nOut of 5000 studies where nothing was going on, the three t-tests flagged a “difference” in 11.8% of them. The single ANOVA flagged 4.6%.\nThe dashed line is the 5% we promised. The formula \\(1 - (0.95)^3 = 14.3\\%\\) treats the tests as independent. They share groups, so the simulated rate lands a bit lower, but still more than double the target."
+  },
+  {
+    "objectID": "lec12/lec12.html#why-not-do-more-t-tests-5",
+    "href": "lec12/lec12.html#why-not-do-more-t-tests-5",
+    "title": "Analysis of Variance",
+    "section": "Why Not Do More T-Tests?",
+    "text": "Why Not Do More T-Tests?\nThe Takeaway\n\nANOVA protects against this inflation by giving us one overall test of group differences (F-statistic), keeping our Type I error at the intended 5%.\n\n\n\n\n\n\n\n\n\nComparison\nMean1\nMean2\nD\nt\ndf\np\n\n\n\n\nCoffee vs Placebo\n8 \n6 \n2 \n 8.181\n58 \n&lt;.001\n\n\nCoffee vs Control\n8 \n5 \n3 \n12.772\n58 \n&lt;.001\n\n\nPlacebo vs Control\n6 \n5 \n1 \n 3.942\n58 \n&lt;.001"
+  },
+  {
+    "objectID": "lec12/lec12.html#worked-example",
+    "href": "lec12/lec12.html#worked-example",
+    "title": "Analysis of Variance",
+    "section": "Worked Example",
+    "text": "Worked Example\nNine people, three groups\n\nNine people rate their happiness (1 to 10) after drinking coffee, decaf, or water. There are 3 people per group.\n\n\n\n\n\nCoffee\nPlacebo\nControl\n\n\n\n\nScores \\(\\boldsymbol{x}\\)\n7, 8, 9\n4, 6, 8\n3, 4, 5\n\n\nGroup mean \\(\\color{#B5483B}{\\bar{x}_j}\\)\n8\n6\n4\n\n\nGroup size \\(\\color{#8A5A3C}{n_j}\\)\n3\n3\n3\n\n\n\n\n\\(k = 3\\) groups and \\(N = 9\\) people. The grand mean \\(\\color{#B5483B}{\\bar{x}_\\text{grand}}\\) is the mean of all nine scores: \\(\\dfrac{8 + 6 + 4}{3} = 6\\)."
+  },
+  {
+    "objectID": "lec12/lec12.html#worked-example-1",
+    "href": "lec12/lec12.html#worked-example-1",
+    "title": "Analysis of Variance",
+    "section": "Worked Example",
+    "text": "Worked Example\nStep 1: Between-groups SS\n\\[SS_B = \\color{#3E6E8E}{\\sum_{j=1}^{k}} \\color{#8A5A3C}{n_j}(\\color{#B5483B}{\\bar{x}_j} - \\color{#B5483B}{\\bar{x}_\\text{grand}})^2 = 3(8-6)^2 + 3(6-6)^2 + 3(4-6)^2 = 12 + 0 + 12 = 24\\]\n\nFor each group: its mean’s distance from the grand mean, squared, times the group size. Then add the groups up.\n\\(df_B = k - 1 = 3 - 1 = 2\\), so \\(MS_B = \\dfrac{SS_B}{df_B} = \\dfrac{24}{2} = 12\\)."
+  },
+  {
+    "objectID": "lec12/lec12.html#worked-example-2",
+    "href": "lec12/lec12.html#worked-example-2",
+    "title": "Analysis of Variance",
+    "section": "Worked Example",
+    "text": "Worked Example\nStep 2: Within-groups SS\n\n\n\nGroup\nDistances from own group mean, squared\nSum\n\n\n\n\nCoffee\n\\((7-8)^2 + (8-8)^2 + (9-8)^2 = 1 + 0 + 1\\)\n2\n\n\nPlacebo\n\\((4-6)^2 + (6-6)^2 + (8-6)^2 = 4 + 0 + 4\\)\n8\n\n\nControl\n\\((3-4)^2 + (4-4)^2 + (5-4)^2 = 1 + 0 + 1\\)\n2\n\n\n\n\n\\(SS_E = 2 + 8 + 2 = 12\\). Every score’s distance from its own group mean, squared, added up.\n\\(df_E = N - k = 9 - 3 = 6\\), so \\(MS_E = \\dfrac{SS_E}{df_E} = \\dfrac{12}{6} = 2\\)."
+  },
+  {
+    "objectID": "lec12/lec12.html#worked-example-3",
+    "href": "lec12/lec12.html#worked-example-3",
+    "title": "Analysis of Variance",
+    "section": "Worked Example",
+    "text": "Worked Example\nStep 3: F, and a check in R\n\\[F = \\frac{MS_B}{MS_E} = \\frac{12}{2} = 6\\]\n\ntiny_anova.R\n\ntiny &lt;- read_csv(file = \"data/tiny_happiness.csv\")\n\nsummary(object = aov(formula = happiness ~ condition, data = tiny))\n\n            Df Sum Sq Mean Sq F value Pr(&gt;F)  \ncondition    2     24      12       6  0.037 *\nResiduals    6     12       2                 \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\nR agrees with the hand calculation: \\(SS_B = 24\\), \\(SS_E = 12\\), \\(F = 6\\)."
+  },
+  {
+    "objectID": "lec12/lec12.html#worked-example-4",
+    "href": "lec12/lec12.html#worked-example-4",
+    "title": "Analysis of Variance",
+    "section": "Worked Example",
+    "text": "Worked Example\nTotal variability splits in two\n\\[SS_{Total} = \\color{#3E6E8E}{\\sum}(\\boldsymbol{x} - \\color{#B5483B}{\\bar{x}_\\text{grand}})^2 = SS_B + SS_E\\]\n\nEvery score’s distance from the grand mean, squared, added up. For our nine scores: \\(1 + 4 + 9 + 4 + 0 + 4 + 9 + 4 + 1 = 36\\).\n\\(SS_B + SS_E = 24 + 12 = 36\\). The same split holds for degrees of freedom: \\(df_{Total} = N - 1 = 8 = 2 + 6\\).\nPlain English: the total scatter in the data is made of scatter between groups (the treatment) plus scatter within groups (error)."
+  },
+  {
+    "objectID": "lec12/lec12.html#worked-example-5",
+    "href": "lec12/lec12.html#worked-example-5",
+    "title": "Analysis of Variance",
+    "section": "Worked Example",
+    "text": "Worked Example\nThe ANOVA summary table\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSource\nSS\ndf\nMS\nF\np\n\n\n\n\nBetween groups\n24.0\n2\n12.0\n6.0\n0.037\n\n\nWithin groups (error)\n12.0\n6\n2.0\n\n\n\n\n\n\nTotal\n36.0\n8\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEach row is \\(SS\\), \\(df\\), then \\(MS = SS / df\\). Only the between row has an \\(F\\) and a \\(p\\)."
+  },
+  {
+    "objectID": "lec12/lec12.html#between-subjects-anova-7",
+    "href": "lec12/lec12.html#between-subjects-anova-7",
+    "title": "Analysis of Variance",
+    "section": "Between-Subjects ANOVA",
+    "text": "Between-Subjects ANOVA\nAssumptions\n\n\n\n\n\n\nAssumptions\n\n\n\nDV is continuous (interval or ratio scale).\nObservations are independent: each person is in exactly one group.\nNormality: scores in each group are roughly normal (or the groups are large enough for the CLT).\nHomogeneity of variance: the groups have similar spread, so pooling them into one \\(MS_E\\) is fair.\n\n\n\n\n\nA quick check on the last one: compare the group SDs. If the largest is more than about twice the smallest, be cautious (Levene’s test checks this formally)."
+  },
+  {
+    "objectID": "lec12/lec12.html#the-f-distribution",
+    "href": "lec12/lec12.html#the-f-distribution",
+    "title": "Analysis of Variance",
+    "section": "The F Distribution",
+    "text": "The F Distribution\nTurning F into a p-value\n\nf_distribution.R\n\nf_obs &lt;- summary(object = ssld_aov)[[1]][[\"F value\"]][1]\ndf_b  &lt;- 2      # k - 1\ndf_e  &lt;- 297    # N - k\n\n# Area to the right of our F: the p-value\npf(q = f_obs, df1 = df_b, df2 = df_e, lower.tail = FALSE)\n\n[1] 0.1392699\n\n# The F we would need to beat at alpha = .05\nqf(p = 0.95, df1 = df_b, df2 = df_e)\n\n[1] 3.026153\n\n\n\n\nOur \\(F\\) (\\(1.98\\)) is smaller than the critical value, so the result is not significant."
+  },
+  {
+    "objectID": "lec12/lec12.html#the-f-distribution-1",
+    "href": "lec12/lec12.html#the-f-distribution-1",
+    "title": "Analysis of Variance",
+    "section": "The F Distribution",
+    "text": "The F Distribution\nWhere our F lands\n\n\n\n\n\n\n\n\n\n\nThe shaded area to the right of our \\(F\\) is the p-value (\\(p\\) = .139). The critical value always sits above 1, which is why \\(F \\le 1\\) can never be significant."
+  },
+  {
+    "objectID": "lec12/lec12.html#effect-size",
+    "href": "lec12/lec12.html#effect-size",
+    "title": "Analysis of Variance",
+    "section": "Effect Size",
+    "text": "Effect Size\nEta squared\n\n\n\n\n\n\nEta Squared\n\n\n\\(\\eta^2 = \\dfrac{SS_B}{SS_{Total}} = \\dfrac{SS_B}{SS_B + SS_E}\\)\n\n\n\n\nThe proportion of all the variability in the scores that is explained by group membership.\nSSLD: \\(\\eta^2 = \\dfrac{897.14}{897.14 + 67133.37} = .013\\), about 1% of the variability in IQ.\nRough benchmarks: \\(.01\\) small, \\(.06\\) medium, \\(.14\\) large. Like Cohen’s \\(d\\) for a t-test, it says how big the effect is, not just whether it is significant."
+  },
+  {
+    "objectID": "lec12/lec12.html#when-f-is-significant",
+    "href": "lec12/lec12.html#when-f-is-significant",
+    "title": "Analysis of Variance",
+    "section": "When F Is Significant",
+    "text": "When F Is Significant\nCoffee: the omnibus test\n\ncoffee_anova.R\n\ncoffee_aov &lt;- aov(formula = happiness ~ condition, data = coffee_happiness)\nsummary(object = coffee_aov)\n\n            Df Sum Sq Mean Sq F value Pr(&gt;F)    \ncondition    2    140    70.0   78.08 &lt;2e-16 ***\nResiduals   87     78     0.9                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\n\\(F\\) is large and \\(p\\) is tiny, so we reject \\(H_0\\): the means are not all equal. But which ones differ?"
+  },
+  {
+    "objectID": "lec12/lec12.html#when-f-is-significant-1",
+    "href": "lec12/lec12.html#when-f-is-significant-1",
+    "title": "Analysis of Variance",
+    "section": "When F Is Significant",
+    "text": "When F Is Significant\nWhich means differ? Tukey’s HSD\n\ncoffee_tukey.R\n\nTukeyHSD(x = coffee_aov, which = \"condition\", conf.level = 0.95)\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = happiness ~ condition, data = coffee_happiness)\n\n$condition\n                diff       lwr        upr     p adj\nPlacebo-Coffee    -2 -2.582956 -1.4170442 0.0000000\nControl-Coffee    -3 -3.582956 -2.4170442 0.0000000\nControl-Placebo   -1 -1.582956 -0.4170442 0.0002804\n\n\n\n\ndiff is the second mean minus the first, lwr and upr bound a 95% interval, and p adj adjusts for three comparisons, keeping the familywise error rate at 5%."
+  },
+  {
+    "objectID": "lec12/lec12.html#practice",
+    "href": "lec12/lec12.html#practice",
+    "title": "Analysis of Variance",
+    "section": "Practice",
+    "text": "Practice\nStudy methods: your tasks\n\nA researcher compares three study methods (flashcards, rereading, and practice testing) on exam performance. 15 students were randomly assigned to each method. The data are in practice_study_methods.csv.\n\n\n\n\n\n\n\nYour tasks\n\n\n\nName the IV, its levels, and the DV. State \\(H_0\\).\nRun the ANOVA in R. Report \\(F(df_B, df_E)\\) and the p-value.\nCompute \\(\\eta^2\\).\nIf \\(F\\) is significant, run Tukey’s HSD and say which methods differ.\nWrite the results in APA style."
+  },
+  {
+    "objectID": "lec12/lec12.html#practice-1",
+    "href": "lec12/lec12.html#practice-1",
+    "title": "Analysis of Variance",
+    "section": "Practice",
+    "text": "Practice\nStudy methods: answer key (ANOVA)\n\nstudy_methods_anova.R\n\nstudy &lt;- read_csv(file = \"data/practice_study_methods.csv\")\n\nstudy_aov &lt;- aov(formula = exam_score ~ method, data = study)\nsummary(object = study_aov)\n\n            Df Sum Sq Mean Sq F value Pr(&gt;F)   \nmethod       2   1030   515.2   8.044 0.0011 **\nResiduals   42   2690    64.0                  \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nss &lt;- summary(object = study_aov)[[1]][[\"Sum Sq\"]]\neta_sq &lt;- ss[1] / sum(ss)\neta_sq\n\n[1] 0.2769659\n\n\n\n\nIV: study method (3 levels). DV: exam score. \\(H_0: \\mu_\\text{Flashcards} = \\mu_\\text{Rereading} = \\mu_\\text{PracticeTesting}\\)."
+  },
+  {
+    "objectID": "lec12/lec12.html#practice-2",
+    "href": "lec12/lec12.html#practice-2",
+    "title": "Analysis of Variance",
+    "section": "Practice",
+    "text": "Practice\nStudy methods: answer key (post hoc and APA)\n\nstudy_methods_tukey.R\n\nTukeyHSD(x = study_aov, which = \"method\", conf.level = 0.95)\n\n  Tukey multiple comparisons of means\n    95% family-wise confidence level\n\nFit: aov(formula = exam_score ~ method, data = study)\n\n$method\n                                 diff        lwr       upr     p adj\nPracticeTesting-Flashcards   9.006667   1.906904 16.106430 0.0099291\nRereading-Flashcards        -1.993333  -9.093096  5.106430 0.7751446\nRereading-PracticeTesting  -11.000000 -18.099763 -3.900237 0.0014603\n\n\n\n\n\n\n\n\n\nAPA\n\n\nExam scores differed by study method, F(2, 42) = 8.04, p = .001, \\(\\eta^2 = .28\\). Practice testing (M = 82.00, s = 8.00) outperformed flashcards (M = 72.99, s = 8.01) and rereading (M = 71.00, s = 8.01), while flashcards and rereading did not differ."
+  },
+  {
+    "objectID": "lec12/lec12.html#terms-to-know-1",
+    "href": "lec12/lec12.html#terms-to-know-1",
+    "title": "Analysis of Variance",
+    "section": "Terms to Know",
+    "text": "Terms to Know\nThe vocabulary, part 2\n\n\n\nEta squared \\(\\eta^2\\)\n\nThe proportion of total variability explained by group membership, \\(\\eta^2 = SS_B / SS_{Total}\\). An effect size for ANOVA.\n\n\n\n\n\nPost hoc test\n\nA follow-up comparison of pairs of means after a significant \\(F\\). Tukey’s HSD adjusts for the number of comparisons.\n\n\n\n\n\nHomogeneity of variance\n\nThe assumption that every group has about the same spread, so a single pooled \\(MS_E\\) is a fair summary."
   }
 ]

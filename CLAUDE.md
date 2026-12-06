@@ -38,6 +38,7 @@ Each lab `lab#` should have:
 - Stage only the files you changed. `lab7/lab7.qmd`, `lec12/lec12.qmd`, `lec4/lec4_viewer.qmd`, and `lab_zscores/` may hold the user's own uncommitted work; do not add them unless asked.
 - Underscore-prefixed files are ignored by project render and preview; use `quarto render <file>` for those.
 - Commit messages end with the attribution trailer given in the session.
+- **Suggestions go in the first pass.** When you spot worthwhile additions beyond the ask (extra slides, effect sizes, practice items, simulations, missing assumptions), list them in your first reply as numbered suggestions with a recommended order, so we can discuss before anything extra is built. Do the requested work first; do not hold suggestions back until asked, and do not build them unasked.
 
 ## Related repository: showkitr
 
