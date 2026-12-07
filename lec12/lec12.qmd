@@ -789,6 +789,77 @@ significantly higher IQ than the placebo group (`M = 116.12`,
 > There was not a significant difference in IQ between the groups,
 > F(2, 297) = 1.98, p = .14.
 
+## Running ANOVA in R
+
+### The `aov()` Function
+
+::: {.codewindow .r .codewindow-dark}
+aov_iq.R
+
+```{r}
+#| label: aov-iq-data
+#| echo: true
+#| code-fold: false
+set.seed(seed = 348)
+n <- 100   # people per group
+
+iq <- data.frame(
+  group = rep(x = c("SSLD", "Placebo", "Control"), each = n),
+  score = c(rnorm(n = n, mean = 118, sd = 15),
+            rnorm(n = n, mean = 116, sd = 15),
+            rnorm(n = n, mean = 114, sd = 15))
+)
+
+fit <- aov(formula = score ~ group, data = iq)
+summary(object = fit)
+```
+:::
+
+- `score ~ group` reads "score *as a function of* group": `score` is the DV, `group` is the IV.
+
+- These are simulated data, so the numbers will not match the reporting example exactly.
+
+## Running ANOVA in R
+
+### Reading the Output
+
+| Column | Meaning | Formula |
+|---|---|---|
+| `Df` | degrees of freedom | $df_B = k - 1$, $df_E = N - k$ |
+| `Sum Sq` | sum of squares | $SS_B$ and $SS_E$ |
+| `Mean Sq` | mean squares | $MS = \dfrac{SS}{df}$ |
+| `F value` | the F statistic | $F = \dfrac{MS_B}{MS_E}$ |
+| `Pr(>F)` | the p-value | chance of an $F$ this large if $H_0$ is true |
+
+- The `group` row is **between** groups; `Residuals` is **error** (within groups).
+
+- In plain English: $F$ divides the variance between the group means by the variance inside the groups.
+
+## Running ANOVA in R
+
+### Check It by Hand
+
+::: {.codewindow .r .codewindow-dark}
+aov_by_hand.R
+
+```{r}
+#| label: aov-by-hand
+#| echo: true
+#| code-fold: false
+tab <- summary(object = fit)[[1]]
+
+ms_between <- tab[["Mean Sq"]][1]
+ms_error   <- tab[["Mean Sq"]][2]
+
+f_value <- ms_between / ms_error
+p_value <- pf(q = f_value, df1 = 2, df2 = 297, lower.tail = FALSE)
+
+c(F = f_value, p = p_value)
+```
+:::
+
+- Same $F$ and $p$ as `summary()`. `df1` is $df_B$ and `df2` is $df_E$ here.
+
 ## Identifying Degrees of Freedom
 
 ### One-Way ANOVA, Equal Groups

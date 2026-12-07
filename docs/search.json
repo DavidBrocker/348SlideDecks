@@ -3340,7 +3340,7 @@
     "href": "lec12/lec12.html#between-subjects-anova-1",
     "title": "Analysis of Variance",
     "section": "Between subjects ANOVA",
-    "text": "Between subjects ANOVA\nCoffee Example Vol. 2: Hypotheses\nThree groups (coffee, decaf, water), 30 people each, happiness rated 1 to 10.\n\nWhat is \\(H_0\\)?\n\n\\(H_0: \\mu_\\text{Coffee} = \\mu_\\text{Placebo} = \\mu_\\text{Control}\\)\n\nWhat is \\(H_A\\)?\n\n\\(H_A: \\mu_\\text{Coffee} &gt; \\mu_{\\text{Placebo}} &gt; \\mu_\\text{Control}\\)"
+    "text": "Between subjects ANOVA\nCoffee Example Vol. 2: Hypotheses\nThree groups (coffee, decaf, water), 30 people each, happiness rated 1 to 10.\n\nWhat is \\(H_0\\)?\n\n\\(H_0: \\mu_\\text{Coffee} = \\mu_\\text{Placebo} = \\mu_\\text{Control}\\)\n\nWhat is \\(H_A\\)?\n\n\\(H_A\\): at least one group mean differs from the others\nANOVA is an omnibus test: a significant \\(F\\) says the means are not all equal, not which ones differ."
   },
   {
     "objectID": "lec12/lec12.html#between-subjects-anova-2",
@@ -3375,14 +3375,14 @@
     "href": "lec12/lec12.html#why-not-do-more-t-tests-2",
     "title": "Analysis of Variance",
     "section": "Why Not Do More T-Tests?",
-    "text": "Why Not Do More T-Tests?\nAlpha Inflation\n\nEach hypothesis has a 5% chance of a false positive.\nWhen we test them one-by-one, those chances accumulate, increasing the overall risk of error.\nFamilywise Error Rate (FWE):\n\n\\(\\alpha_\\text{FWE} = 1 - (1 - \\alpha)^k\\)\n\\(\\alpha_\\text{FWE} = 1 - (0.95)^3 = 0.1426 \\approx 14\\%\\)\n\nEven though each test uses \\(\\alpha(.05)\\), the overall chance of finding at least one “significant” difference by chance jumps to ~15%."
+    "text": "Why Not Do More T-Tests?\nAlpha Inflation\n\nEach hypothesis has a 5% chance of a false positive.\nWhen we test them one-by-one, those chances accumulate, increasing the overall risk of error.\nFamilywise Error Rate (FWE):\n\n\\(\\alpha_\\text{FWE} = 1 - (1 - \\alpha)^k\\)\n\\(\\alpha_\\text{FWE} = 1 - (0.95)^3 = 0.1426 \\approx 14\\%\\)\n\nEven though each test uses \\(\\alpha(.05)\\), the overall chance of finding at least one “significant” difference by chance jumps to ~14%."
   },
   {
     "objectID": "lec12/lec12.html#why-not-do-more-t-tests-3",
     "href": "lec12/lec12.html#why-not-do-more-t-tests-3",
     "title": "Analysis of Variance",
     "section": "Why Not Do More T-Tests?",
-    "text": "Why Not Do More T-Tests?\nThe Takeaway\n\nANOVA protects against this inflation by giving us one overall test of group differences (F-statistic), keeping our Type I error at the intended 5%.\n\n\n\n\n\n\n\n\n\nD\nMean1\nMean2\nt\np\ndf\nconf.low\nconf.high\n\n\n\n\n 2.467\n8.333\n5.867\n 9.542\n&lt;.01\n58 \n 1.949\n 2.984\n\n\n 3.4  \n8.333\n4.933\n15.028\n&lt;.01\n58 \n 2.947\n 3.853\n\n\n−0.933\n4.933\n5.867\n−3.636\n&lt;.01\n58 \n−1.447\n−0.419"
+    "text": "Why Not Do More T-Tests?\nThe Takeaway\n\nANOVA protects against this inflation by giving us one overall test of group differences (F-statistic), keeping our Type I error at the intended 5%.\n\n\n\n\n\n\n\n\n\nD\nMean1\nMean2\nt\np\ndf\nconf.low\nconf.high\n\n\n\n\n 2.033\n8.233\n6.2  \n 8.003\n&lt;.01\n58 \n 1.525\n 2.542\n\n\n 3.1  \n8.233\n5.133\n11.535\n&lt;.01\n58 \n 2.562\n 3.638\n\n\n−1.067\n5.133\n6.2  \n−3.925\n&lt;.01\n58 \n−1.611\n−0.523"
   },
   {
     "objectID": "lec12/lec12.html#between-subjects-anova-3",
@@ -3396,21 +3396,21 @@
     "href": "lec12/lec12.html#between-subjects-anova-4",
     "title": "Analysis of Variance",
     "section": "Between subjects ANOVA",
-    "text": "Between subjects ANOVA\nIs the variance between the green, red, and blue dots greater than the variance across all of the dots?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCharacteristic\nCoffee\nN = 301\nControl\nN = 301\nPlacebo\nN = 301\n\n\n\n\nscore\n7.50(1.22, 1.11)\n4.47(7.08, 2.66)\n4.94(0.76, 0.87)\n\n\n\n1 Mean(Variance, SD)"
+    "text": "Between subjects ANOVA\nIs the variance between the green, red, and blue dots greater than the variance across all of the dots?\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCharacteristic\nCoffee\nN = 301\nControl\nN = 301\nPlacebo\nN = 301\n\n\n\n\nscore\n7.80 (var = 1.14, sd = 1.07)\n4.70 (var = 3.22, sd = 1.79)\n5.07 (var = 1.86, sd = 1.36)\n\n\n\n1 Mean (var = Variance, sd = SD)"
   },
   {
     "objectID": "lec12/lec12.html#between-subjects-anova-5",
     "href": "lec12/lec12.html#between-subjects-anova-5",
     "title": "Analysis of Variance",
     "section": "Between subjects ANOVA",
-    "text": "Between subjects ANOVA\n\nIf it’s all about the means, why is it called Analysis of Variance?\nTo compare the means, we are analyzing two types of variance:\nVariance among all of the scores (error group variance)\nVariance between the groups (between group variance)."
+    "text": "Between subjects ANOVA\n\nIf it’s all about the means, why is it called Analysis of Variance?\nTo compare the means, we are analyzing two types of variance:\nVariance within each group, around its own mean (error variance)\nVariance between the groups (between group variance)."
   },
   {
     "objectID": "lec12/lec12.html#the-f-statistic",
     "href": "lec12/lec12.html#the-f-statistic",
     "title": "Analysis of Variance",
     "section": "The F Statistic",
-    "text": "The F Statistic\n\nANOVA produces what we call the F statistic.\nWhy do we call it F?\n\nRonald Fischer ™"
+    "text": "The F Statistic\n\nANOVA produces what we call the F statistic.\nWhy do we call it F?\n\nNamed in honor of Sir Ronald Fisher, the statistician who developed ANOVA in the 1920s."
   },
   {
     "objectID": "lec12/lec12.html#calculating-f",
@@ -3424,7 +3424,7 @@
     "href": "lec12/lec12.html#calculating-f-1",
     "title": "Analysis of Variance",
     "section": "Calculating F",
-    "text": "Calculating F\nCalculating the variance\nANOVA looks at variance. To calculate the Variance:\n\n\n\n\n\n\nVariance\n\n\n\\(\\Large{s^2 = \\frac{\\sum(x-\\bar{x})^2}{n-1}}\\)\n\n\n\n\nDivide by (degrees of freedom).\n\nThis is the variance, but in ANOVA we also call it a Mean Squared (MS)."
+    "text": "Calculating F\nCalculating the variance\nANOVA looks at variance. To calculate the Variance:\n\n\n\n\n\n\nVariance\n\n\n\\(\\Large{s^2 = \\frac{\\sum(x-\\bar{x})^2}{n-1}}\\)\n\n\n\n\n\\(\\sum(x-\\bar{x})^2\\) means: subtract the mean from each score, square each result, then add them all up.\nDivide by (degrees of freedom).\n\nThis is the variance, but in ANOVA we also call it a Mean Squared (MS)."
   },
   {
     "objectID": "lec12/lec12.html#calculating-means-squared-ss",
@@ -3445,7 +3445,7 @@
     "href": "lec12/lec12.html#between-subjects-anova-6",
     "title": "Analysis of Variance",
     "section": "Between subjects ANOVA",
-    "text": "Between subjects ANOVA\n\n\\(SS_{BG}\\) = How much variance comes comes from the group differences?\n\\(SS_{Error}\\) = How much variance is there in total among all the data points?"
+    "text": "Between subjects ANOVA\n\n\\(SS_{B}\\) = How much variance comes from the group differences?\n\\(SS_{E}\\) = How much variance is left over within the groups (random error)?"
   },
   {
     "objectID": "lec12/lec12.html#calculating-means-squared-ms-1",
@@ -3522,7 +3522,7 @@
     "href": "lec12/lec12.html#interpreting-f-2",
     "title": "Analysis of Variance",
     "section": "Interpreting f",
-    "text": "Interpreting f\nThe MSBG is made up of the MSError + the theoretical difference between groups:\n\n\\(MS_B = \\text{group difference} + MS_E\\)\n\\(MS_B = \\text{(Number &gt; 0)} + MS_E\\)\n\\(F = \\frac{\\text{Difference} + MS_E}{{MS_E}}\\)\n\\(F = Difference\\)"
+    "text": "Interpreting f\nThe MSBG is made up of the MSError + the theoretical difference between groups:\n\n\\(MS_B = \\text{group difference} + MS_E\\)\n\\(MS_B = \\text{(Number &gt; 0)} + MS_E\\)\n\\(F = \\frac{\\text{Difference} + MS_E}{{MS_E}}\\)\n\\(F = 1 + \\frac{\\text{Difference}}{MS_E}\\), so \\(F &gt; 1\\)"
   },
   {
     "objectID": "lec12/lec12.html#hypothesis-testing-anova",
@@ -3543,21 +3543,21 @@
     "href": "lec12/lec12.html#reporting-f-1",
     "title": "Analysis of Variance",
     "section": "Reporting F",
-    "text": "Reporting F\nIf asked to report findings in general or for publication, you need to report 5 things:\n\nF(df for the between group MS, df for the error MS)\nF-value\np-value\nMean and standard deviation of each group"
+    "text": "Reporting F\nIf asked to report findings in general or for publication, you need to report 5 things:\n\n\\(df_B\\) and \\(df_E\\), written \\(F(df_B, df_E)\\)\nThe F-value\nThe p-value\nThe mean and standard deviation of each group\nA plain-language statement of what the result means"
   },
   {
     "objectID": "lec12/lec12.html#reporting-f-2",
     "href": "lec12/lec12.html#reporting-f-2",
     "title": "Analysis of Variance",
     "section": "Reporting F",
-    "text": "Reporting F\nThe group that watched took the SSLD (M=118.43, s=1.02) did not report significantly higher IQ compared to their peers in the control group (M=116.12, s=0.98), and the placebo group (M=114.2. s =.91), F(2,297) = .912, p = 0.25."
+    "text": "Reporting F\nThe group that took the SSLD (M = 118.43, s = 15.2) did not have significantly higher IQ than the placebo group (M = 116.12, s = 14.8) or the control group (M = 114.20, s = 15.1), F(2, 297) = 1.98, p = .14."
   },
   {
     "objectID": "lec12/lec12.html#reporting-f-3",
     "href": "lec12/lec12.html#reporting-f-3",
     "title": "Analysis of Variance",
     "section": "Reporting F",
-    "text": "Reporting F\n\nThere was not a significant difference in happiness between the groups, F (2, 297) = .912, p = 0.25."
+    "text": "Reporting F\n\nThere was not a significant difference in IQ between the groups, F(2, 297) = 1.98, p = .14."
   },
   {
     "objectID": "lec12/lec12.html#identifying-degrees-of-freedom",
@@ -5834,5 +5834,61 @@
     "title": "One-Sample T-Test",
     "section": "APA Reporting",
     "text": "APA Reporting\n\nA one-sample t-test was conducted to test whether college students sleep fewer than 7 hours per night. Results were statistically significant, t(29) = -2.28, p = .015 (one-tailed), indicating that students get significantly less sleep than the recommended amount (M = 6.5, SD = 1.2)."
+  },
+  {
+    "objectID": "lec12/lec12.html#calculating-sum-of-squares-ss",
+    "href": "lec12/lec12.html#calculating-sum-of-squares-ss",
+    "title": "Analysis of Variance",
+    "section": "Calculating Sum of Squares (SS)",
+    "text": "Calculating Sum of Squares (SS)\n\n\\(MS = \\frac{SS}{df}\\)\nCalculate the SS.\nDivide the SS by the degrees of freedom."
+  },
+  {
+    "objectID": "lec12/lec12.html#calculating-mean-squares-ms",
+    "href": "lec12/lec12.html#calculating-mean-squares-ms",
+    "title": "Analysis of Variance",
+    "section": "Calculating Mean Squares (MS)",
+    "text": "Calculating Mean Squares (MS)\n\nWe will calculate a SS for the between group variance.\n\nHow much variance in the data is from group differences?\n\nWe will calculate a SS for all the data.\n\nHow much variance in the data is from random error?"
+  },
+  {
+    "objectID": "lec12/lec12.html#sum-of-squares-the-explicit-form",
+    "href": "lec12/lec12.html#sum-of-squares-the-explicit-form",
+    "title": "Analysis of Variance",
+    "section": "Sum of Squares: The Explicit Form",
+    "text": "Sum of Squares: The Explicit Form\n\n\n\n\n\n\nSS Formulas\n\n\n\\(SS_B = \\sum_{j=1}^{k} n_j(\\bar{x}_j - \\bar{x}_\\text{grand})^2 \\qquad SS_E = \\sum_{j=1}^{k}\\sum_{i=1}^{n_j}(x_{ij} - \\bar{x}_j)^2\\)\n\n\n\n\n\\(SS_B\\): for each group, take its mean’s distance from the grand mean, square it, multiply by the group size, then add the groups up.\n\\(SS_E\\): for every score, take its distance from its own group mean, square it, then add all the scores up."
+  },
+  {
+    "objectID": "lec12/lec12.html#calculating-mean-squares-ms-1",
+    "href": "lec12/lec12.html#calculating-mean-squares-ms-1",
+    "title": "Analysis of Variance",
+    "section": "Calculating Mean Squares (MS)",
+    "text": "Calculating Mean Squares (MS)\n\\(MS_B = \\frac{SS_B}{df_B} \\\\ MS_E = \\frac{SS_E}{df_E}\\)\n\nDivide the SS by their degrees of freedom."
+  },
+  {
+    "objectID": "lec12/lec12.html#calculating-the-mean-squares-ms",
+    "href": "lec12/lec12.html#calculating-the-mean-squares-ms",
+    "title": "Analysis of Variance",
+    "section": "Calculating the Mean Squares (MS)",
+    "text": "Calculating the Mean Squares (MS)\n\n\\(MS_B = \\frac{SS_B}{df_B}\\)\n\\(MS_E = \\frac{SS_E}{df_E}\\)"
+  },
+  {
+    "objectID": "lec12/lec12.html#running-anova-in-r",
+    "href": "lec12/lec12.html#running-anova-in-r",
+    "title": "Analysis of Variance",
+    "section": "Running ANOVA in R",
+    "text": "Running ANOVA in R\nThe aov() Function\n\naov_iq.R\n\nset.seed(seed = 348)\nn &lt;- 100   # people per group\n\niq &lt;- data.frame(\n  group = rep(x = c(\"SSLD\", \"Placebo\", \"Control\"), each = n),\n  score = c(rnorm(n = n, mean = 118, sd = 15),\n            rnorm(n = n, mean = 116, sd = 15),\n            rnorm(n = n, mean = 114, sd = 15))\n)\n\nfit &lt;- aov(formula = score ~ group, data = iq)\nsummary(object = fit)\n\n             Df Sum Sq Mean Sq F value  Pr(&gt;F)   \ngroup         2   2221  1110.7   4.716 0.00963 **\nResiduals   297  69944   235.5                   \n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\nscore ~ group reads “score as a function of group”: score is the DV, group is the IV.\nThese are simulated data, so the numbers will not match the reporting example exactly."
+  },
+  {
+    "objectID": "lec12/lec12.html#running-anova-in-r-1",
+    "href": "lec12/lec12.html#running-anova-in-r-1",
+    "title": "Analysis of Variance",
+    "section": "Running ANOVA in R",
+    "text": "Running ANOVA in R\nReading the Output\n\n\n\n\n\n\n\n\nColumn\nMeaning\nFormula\n\n\n\n\nDf\ndegrees of freedom\n\\(df_B = k - 1\\), \\(df_E = N - k\\)\n\n\nSum Sq\nsum of squares\n\\(SS_B\\) and \\(SS_E\\)\n\n\nMean Sq\nmean squares\n\\(MS = \\dfrac{SS}{df}\\)\n\n\nF value\nthe F statistic\n\\(F = \\dfrac{MS_B}{MS_E}\\)\n\n\nPr(&gt;F)\nthe p-value\nchance of an \\(F\\) this large if \\(H_0\\) is true\n\n\n\n\nThe group row is between groups; Residuals is error (within groups).\nIn plain English: \\(F\\) divides the variance between the group means by the variance inside the groups."
+  },
+  {
+    "objectID": "lec12/lec12.html#running-anova-in-r-2",
+    "href": "lec12/lec12.html#running-anova-in-r-2",
+    "title": "Analysis of Variance",
+    "section": "Running ANOVA in R",
+    "text": "Running ANOVA in R\nCheck It by Hand\n\naov_by_hand.R\n\ntab &lt;- summary(object = fit)[[1]]\n\nms_between &lt;- tab[[\"Mean Sq\"]][1]\nms_error   &lt;- tab[[\"Mean Sq\"]][2]\n\nf_value &lt;- ms_between / ms_error\np_value &lt;- pf(q = f_value, df1 = 2, df2 = 297, lower.tail = FALSE)\n\nc(F = f_value, p = p_value)\n\n          F           p \n4.716328908 0.009628931 \n\n\n\n\nSame \\(F\\) and \\(p\\) as summary(). df1 is \\(df_B\\) and df2 is \\(df_E\\) here."
   }
 ]
