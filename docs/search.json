@@ -2563,7 +2563,7 @@
     "href": "lec15c/lec15c.html#covariance-2",
     "title": "Covariance & Correlation",
     "section": "Covariance",
-    "text": "Covariance\nThe formula\n\n\n\n\n\n\nCovariance\n\n\n\\(COV_{XY} = \\dfrac{\\Sigma(X-\\bar{X})(Y-\\bar{Y})}{N-1}\\)\n\n\n\n\n\n\n\n\n\nWell, well, well… we meet again\n\n\n\\(s^2 = \\dfrac{\\Sigma(X-\\bar{X})^2}{N-1} = \\dfrac{\\Sigma(X-\\bar{X})(X-\\bar{X})}{N-1}\\)\n\n\n\n\nThe variance of a variable is the covariance of that variable with itself."
+    "text": "Covariance\nThe formula\n\n\n\n\n\n\nCovariance\n\n\n\\(COV_{XY} = \\dfrac{\\Sigma(X-\\bar{X})(Y-\\bar{Y})}{N-1}\\)\n\n\n\n\n\n\n\n\n\nWell, well, well… we meet again\n\n\n\\(s^2 = \\dfrac{\\Sigma(X-\\bar{X})^2}{N-1} = \\dfrac{\\Sigma(X-\\bar{X})(X-\\bar{X})}{N-1}\\)\n\n\n\n\nThe variance of a variable is the covariance of that variable with itself.\nIn plain English: \\(\\Sigma\\) means “add up.” Multiply each person’s \\(X\\) deviation by their \\(Y\\) deviation, add those products, then divide by \\(N-1\\)."
   },
   {
     "objectID": "lec15c/lec15c.html#covariance-4",
@@ -2584,7 +2584,7 @@
     "href": "lec15c/lec15c.html#covariance-6",
     "title": "Covariance & Correlation",
     "section": "Covariance",
-    "text": "Covariance\nIn R\n\ncovariance.R\n\ncov(ex$Cups, ex$Happiness)   # covariance\n\n[1] 3.2\n\nvar(ex$Cups)                 # the variance is a covariance with itself\n\n[1] 3.2\n\ncov(ex$Cups, ex$Cups)        # same number\n\n[1] 3.2"
+    "text": "Covariance\nIn R\n\ncovariance.R\n\nx &lt;- ex$Cups        # cups of coffee\ny &lt;- ex$Happiness   # happiness score\n\ncov(x = x, y = y)   # covariance\n\n[1] 3.2\n\nvar(x = x)          # the variance is a covariance with itself\n\n[1] 3.2\n\ncov(x = x, y = x)   # same number\n\n[1] 3.2"
   },
   {
     "objectID": "lec15c/lec15c.html#covariance-7",
@@ -2598,28 +2598,28 @@
     "href": "lec15c/lec15c.html#correlation-2",
     "title": "Covariance & Correlation",
     "section": "Correlation",
-    "text": "Correlation\nStandardized covariance\n\n\n\n\n\n\nPearson correlation\n\n\n\\(r = \\dfrac{cov_{xy}}{(SD_x)(SD_y)} = \\dfrac{\\Sigma(X-\\bar{X})(Y-\\bar{Y})}{(SD_x)(SD_y)(N-1)}\\)\n\n\n\n\nCorrelation is the standardized covariance: we divide the covariance by the standard deviation of \\(x\\) times the standard deviation of \\(y\\).\nJust as a z-score puts a score on a unit-free scale, \\(r\\) puts the relationship on a unit-free scale."
+    "text": "Correlation\nStandardized covariance\n\n\n\n\n\n\nPearson correlation\n\n\n\\(r = \\dfrac{cov_{xy}}{(SD_x)(SD_y)} = \\dfrac{\\Sigma(X-\\bar{X})(Y-\\bar{Y})}{(SD_x)(SD_y)(N-1)}\\)\n\n\n\n\nCorrelation is the standardized covariance: we divide the covariance by the standard deviation of \\(x\\) times the standard deviation of \\(y\\).\nJust as a z-score puts a score on a unit-free scale, \\(r\\) puts the relationship on a unit-free scale.\nIn plain English: the top is the summed products of deviations (\\(\\Sigma\\) = “add up”), and the bottom rescales it by both spreads so the answer lands between -1 and +1. Here \\(SD_x = \\sqrt{\\dfrac{\\Sigma(X-\\bar{X})^2}{N-1}}\\)."
   },
   {
     "objectID": "lec15c/lec15c.html#correlation-3",
     "href": "lec15c/lec15c.html#correlation-3",
     "title": "Covariance & Correlation",
     "section": "Correlation",
-    "text": "Correlation\nBack to the worked example\n\n\n\n\n\n\nCompute r\n\n\n\\(r = \\dfrac{cov_{xy}}{(SD_x)(SD_y)} = \\dfrac{3.20}{(1.79)(1.86)} = 0.96\\)\n\n\n\n\ncorrelation.R\n\ncor(ex$Cups, ex$Happiness)\n\n[1] 0.9607689\n\n\n\n\nA strong positive correlation: professors who drink more coffee tend to report higher happiness."
+    "text": "Correlation\nBack to the worked example\n\n\n\n\n\n\nCompute r\n\n\n\\(r = \\dfrac{cov_{xy}}{(SD_x)(SD_y)} = \\dfrac{3.20}{(1.79)(1.86)} = 0.96\\)\n\n\n\n\ncorrelation.R\n\nx &lt;- ex$Cups\ny &lt;- ex$Happiness\n\ncor(x = x, y = y, method = \"pearson\")\n\n[1] 0.9607689\n\n\n\n\nA strong positive correlation: professors who drink more coffee tend to report higher happiness."
   },
   {
     "objectID": "lec15c/lec15c.html#correlation-4",
     "href": "lec15c/lec15c.html#correlation-4",
     "title": "Covariance & Correlation",
     "section": "Correlation",
-    "text": "Correlation\nBounded between -1 and +1\n\n\n\n\n\n\n\n\n\n\nCloser to -1 is a negative correlation, closer to +1 is a positive correlation, and closer to 0 means no correlation."
+    "text": "Correlation\nAlways plot it first\n\nscatterplot.R\n\nggplot(data = ex, mapping = aes(x = Cups, y = Happiness)) +\n  geom_point(color = \"#5C715E\", size = 3) +\n  geom_smooth(method = \"lm\", formula = y ~ x, se = FALSE) +\n  labs(x = \"Cups of coffee\", y = \"Happiness\") +\n  theme_minimal(base_size = 18)\n\n\n\n\n\n\n\n\n\n\ngeom_smooth(method = \"lm\") adds the best-fit straight line, which is where regression picks up next."
   },
   {
     "objectID": "lec15c/lec15c.html#correlation-5",
     "href": "lec15c/lec15c.html#correlation-5",
     "title": "Covariance & Correlation",
     "section": "Correlation",
-    "text": "Correlation\nThe Pearson Product-Moment Correlation (Pearson, 1895)\n\nThe sign indicates the direction.\nThe number indicates the magnitude (strength) of the relationship:\n\n\n\n\n\n\n\nRules of thumb\n\n\n\n0.1 is a small correlation\n0.3 is a moderate correlation\n0.5 or higher is a large correlation"
+    "text": "Correlation\nBounded between -1 and +1\n\n\n\n\n\n\n\n\n\n\nCloser to -1 is a negative correlation, closer to +1 is a positive correlation, and closer to 0 means no correlation."
   },
   {
     "objectID": "lec15c/lec15c.html#correlation-and-r2",
@@ -2647,7 +2647,7 @@
     "href": "lec15c/lec15c.html#is-the-correlation-significant-1",
     "title": "Covariance & Correlation",
     "section": "Is the Correlation Significant?",
-    "text": "Is the Correlation Significant?\nIn R\n\ncor_test.R\n\n# cor.test() gives r, t, df, p, and a 95% confidence interval\ncor.test(ex1$X, ex1$Y)\n\n\n    Pearson's product-moment correlation\n\ndata:  ex1$X and ex1$Y\nt = 11.179, df = 48, p-value = 5.817e-15\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n 0.7488197 0.9124630\nsample estimates:\n cor \n0.85"
+    "text": "Is the Correlation Significant?\nIn R\n\ncor_test.R\n\n# cor.test() gives r, t, df, p, and a 95% confidence interval\nx &lt;- ex1$X\ny &lt;- ex1$Y\n\ncor.test(x = x, y = y, method = \"pearson\")\n\n\n    Pearson's product-moment correlation\n\ndata:  x and y\nt = 11.179, df = 48, p-value = 5.817e-15\nalternative hypothesis: true correlation is not equal to 0\n95 percent confidence interval:\n 0.7488197 0.9124630\nsample estimates:\n cor \n0.85"
   },
   {
     "objectID": "lec15c/lec15c.html#pitfalls",
@@ -5890,5 +5890,12 @@
     "title": "Analysis of Variance",
     "section": "Running ANOVA in R",
     "text": "Running ANOVA in R\nCheck It by Hand\n\naov_by_hand.R\n\ntab &lt;- summary(object = fit)[[1]]\n\nms_between &lt;- tab[[\"Mean Sq\"]][1]\nms_error   &lt;- tab[[\"Mean Sq\"]][2]\n\nf_value &lt;- ms_between / ms_error\np_value &lt;- pf(q = f_value, df1 = 2, df2 = 297, lower.tail = FALSE)\n\nc(F = f_value, p = p_value)\n\n          F           p \n4.716328908 0.009628931 \n\n\n\n\nSame \\(F\\) and \\(p\\) as summary(). df1 is \\(df_B\\) and df2 is \\(df_E\\) here."
+  },
+  {
+    "objectID": "lec15c/lec15c.html#correlation-6",
+    "href": "lec15c/lec15c.html#correlation-6",
+    "title": "Covariance & Correlation",
+    "section": "Correlation",
+    "text": "Correlation\nThe Pearson Product-Moment Correlation (Pearson, 1895)\n\nThe sign indicates the direction.\nThe number indicates the magnitude (strength) of the relationship:\n\n\n\n\n\n\n\nRules of thumb\n\n\n\n0.1 is a small correlation\n0.3 is a moderate correlation\n0.5 or higher is a large correlation"
   }
 ]

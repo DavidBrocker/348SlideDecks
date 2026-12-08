@@ -50,22 +50,22 @@ theme_deck <- function(base_size = 22) {
     )
 }
 
-f2 <- function(x) formatC(x, format = "f", digits = 2)
-f3 <- function(x) formatC(x, format = "f", digits = 3)
-fp <- function(p) ifelse(p < .001, "< .001", paste("=", sub("^0", "", sprintf("%.3f", p))))
-fr <- function(r) sub("^(-?)0\\.", "\\1.", sprintf("%.2f", r))   # APA style: no leading zero
+f2 <- function(x) formatC(x = x, format = "f", digits = 2)
+f3 <- function(x) formatC(x = x, format = "f", digits = 3)
+fp <- function(p) ifelse(test = p < .001, yes = "< .001", no = paste("=", sub(pattern = "^0", replacement = "", x = sprintf(fmt = "%.3f", p))))
+fr <- function(r) sub(pattern = "^(-?)0\\.", replacement = "\\1.", x = sprintf(fmt = "%.2f", r))   # APA style: no leading zero
 
 # Two variables with EXACTLY the correlation r
 sim_cor <- function(n, r, seed) {
-  set.seed(seed)
-  x <- scale(rnorm(n))[, 1]
-  e <- scale(resid(lm(rnorm(n) ~ x)))[, 1]
+  set.seed(seed = seed)
+  x <- scale(x = rnorm(n = n))[, 1]
+  e <- scale(x = resid(object = lm(formula = rnorm(n = n) ~ x)))[, 1]
   tibble(X = x, Y = r * x + sqrt(1 - r^2) * e)
 }
 cor_plot <- function(d, title, labels = FALSE) {
-  p <- ggplot(d, aes(X, Y)) +
+  p <- ggplot(data = d, mapping = aes(x = X, y = Y)) +
     geom_point(color = sage, size = 2.4, alpha = .8) +
-    geom_smooth(method = "lm", se = FALSE, color = hot, linewidth = 1.2) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = hot, linewidth = 1.2) +
     labs(title = title) +
     theme_deck(20)
   if (!labels) p <- p + theme(axis.text = element_blank(), axis.title = element_blank())
@@ -77,20 +77,20 @@ ex <- tibble(Professor = 1:6,
              Cups = c(1, 2, 2, 3, 4, 6),
              Happiness = c(4, 5, 6, 6, 8, 9))
 ex <- ex |>
-  mutate(dx = Cups - mean(Cups), dy = Happiness - mean(Happiness), prod = dx * dy)
-n_ex   <- nrow(ex)
+  mutate(dx = Cups - mean(x = Cups), dy = Happiness - mean(x = Happiness), prod = dx * dy)
+n_ex   <- nrow(x = ex)
 cov_ex <- sum(ex$prod) / (n_ex - 1)
-sx     <- sd(ex$Cups); sy <- sd(ex$Happiness)
+sx     <- sd(x = ex$Cups); sy <- sd(x = ex$Happiness)
 r_ex   <- cov_ex / (sx * sy)
 
 # ---- Significance example (n = 50) -----------------------------------
 n_sig <- 50
 r_sig <- .35
 t_sig <- r_sig * sqrt(n_sig - 2) / sqrt(1 - r_sig^2)
-p_sig <- 2 * pt(-abs(t_sig), n_sig - 2)
+p_sig <- 2 * pt(q = -abs(t_sig), df = n_sig - 2)
 
 # ---- Study time and exam scores (n = 50, r = .85) --------------------
-ex1 <- sim_cor(50, .85, 11)
+ex1 <- sim_cor(n = 50, r = .85, seed = 11)
 ```
 
 ## Correlation
@@ -124,9 +124,9 @@ ex1 <- sim_cor(50, .85, 11)
 #| echo: false
 #| fig-width: 12
 #| fig-height: 4.2
-p1 <- cor_plot(sim_cor(100, .7, 1), "Positive correlation")
-p2 <- cor_plot(sim_cor(100, -.7, 2), "Negative correlation")
-p3 <- cor_plot(sim_cor(100, 0, 3), "No correlation")
+p1 <- cor_plot(d = sim_cor(n = 100, r = .7, seed = 1), title = "Positive correlation")
+p2 <- cor_plot(d = sim_cor(n = 100, r = -.7, seed = 2), title = "Negative correlation")
+p3 <- cor_plot(d = sim_cor(n = 100, r = 0, seed = 3), title = "No correlation")
 p1 + p2 + p3
 ```
 
@@ -246,6 +246,8 @@ $s^2 = \dfrac{\Sigma(X-\bar{X})^2}{N-1} = \dfrac{\Sigma(X-\bar{X})(X-\bar{X})}{N
 
 -   The variance of a variable is the covariance of that variable **with itself**.
 
+-   In plain English: $\Sigma$ means "add up." Multiply each person's $X$ deviation by their $Y$ deviation, add those products, then divide by $N-1$.
+
 ## Covariance
 
 ### Let's break it down
@@ -277,7 +279,7 @@ ex |>
   tab_options(table.font.size = 24, table.width = pct(80))
 ```
 
--   $\bar{X} = `r f2(mean(ex$Cups))`$, $\bar{Y} = `r f2(mean(ex$Happiness))`$, so $COV_{XY} = \dfrac{`r f2(sum(ex$prod))`}{`r n_ex` - 1} = `r f2(cov_ex)`$.
+-   $\bar{X} = `r f2(x = mean(x = ex$Cups))`$, $\bar{Y} = `r f2(x = mean(x = ex$Happiness))`$, so $COV_{XY} = \dfrac{`r f2(sum(ex$prod))`}{`r n_ex` - 1} = `r f2(cov_ex)`$.
 
 ## Covariance
 
@@ -290,10 +292,13 @@ covariance.R
 #| label: covariance-2
 #| echo: true
 #| code-fold: false
-cov(ex$Cups, ex$Happiness)   # covariance
+x <- ex$Cups        # cups of coffee
+y <- ex$Happiness   # happiness score
 
-var(ex$Cups)                 # the variance is a covariance with itself
-cov(ex$Cups, ex$Cups)        # same number
+cov(x = x, y = y)   # covariance
+
+var(x = x)          # the variance is a covariance with itself
+cov(x = x, y = x)   # same number
 ```
 :::
 
@@ -323,6 +328,8 @@ $r = \dfrac{cov_{xy}}{(SD_x)(SD_y)} = \dfrac{\Sigma(X-\bar{X})(Y-\bar{Y})}{(SD_x
 
 -   Just as a z-score puts a score on a unit-free scale, $r$ puts the relationship on a unit-free scale.
 
+-   In plain English: the top is the summed products of deviations ($\Sigma$ = "add up"), and the bottom rescales it by both spreads so the answer lands between -1 and +1. Here $SD_x = \sqrt{\dfrac{\Sigma(X-\bar{X})^2}{N-1}}$.
+
 ## Correlation
 
 ### Back to the worked example
@@ -340,11 +347,37 @@ correlation.R
 #| label: correlation-2
 #| echo: true
 #| code-fold: false
-cor(ex$Cups, ex$Happiness)
+x <- ex$Cups
+y <- ex$Happiness
+
+cor(x = x, y = y, method = "pearson")
 ```
 :::
 
 -   A strong positive correlation: professors who drink more coffee tend to report higher happiness.
+
+## Correlation
+
+### Always plot it first
+
+::: {.codewindow .r .codewindow-dark}
+scatterplot.R
+
+```{r}
+#| label: scatterplot-coffee
+#| echo: true
+#| code-fold: false
+#| fig-width: 8
+#| fig-height: 3.4
+ggplot(data = ex, mapping = aes(x = Cups, y = Happiness)) +
+  geom_point(color = "#5C715E", size = 3) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE) +
+  labs(x = "Cups of coffee", y = "Happiness") +
+  theme_minimal(base_size = 18)
+```
+:::
+
+-   `geom_smooth(method = "lm")` adds the best-fit straight line, which is where regression picks up next.
 
 ## Correlation
 
@@ -355,9 +388,9 @@ cor(ex$Cups, ex$Happiness)
 #| echo: false
 #| fig-width: 12
 #| fig-height: 3.6
-(cor_plot(sim_cor(100, -.9, 4), "r = -.90") +
-   cor_plot(sim_cor(100, 0, 3), "r = 0") +
-   cor_plot(sim_cor(100, .9, 5), "r = +.90"))
+(cor_plot(d = sim_cor(n = 100, r = -.9, seed = 4), title = "r = -.90") +
+   cor_plot(d = sim_cor(n = 100, r = 0, seed = 3), title = "r = 0") +
+   cor_plot(d = sim_cor(n = 100, r = .9, seed = 5), title = "r = +.90"))
 ```
 
 -   Closer to **-1** is a negative correlation, closer to **+1** is a positive correlation, and closer to **0** means no correlation.
@@ -434,7 +467,10 @@ cor_test.R
 #| echo: true
 #| code-fold: false
 # cor.test() gives r, t, df, p, and a 95% confidence interval
-cor.test(ex1$X, ex1$Y)
+x <- ex1$X
+y <- ex1$Y
+
+cor.test(x = x, y = y, method = "pearson")
 ```
 :::
 
@@ -447,12 +483,11 @@ cor.test(ex1$X, ex1$Y)
 #| echo: false
 #| fig-width: 12
 #| fig-height: 4.2
-base <- sim_cor(30, .0, 21)
+base <- sim_cor(n = 30, r = .0, seed = 21)
 out  <- bind_rows(base, tibble(X = 4, Y = 4))
-curve <- tibble(X = seq(-2, 2, length.out = 60)) |> mutate(Y = X^2 + rnorm(60, 0, .2))
-a <- cor_plot(out, paste0("One outlier: r = ", fr(cor(out$X, out$Y))), labels = TRUE)
-b <- cor_plot(curve, paste0("Curved: r = ", fr(cor(curve$X, curve$Y))), labels = TRUE) +
-  geom_smooth(method = "lm", se = FALSE, color = hot)
+curve <- tibble(X = seq(from = -2, to = 2, length.out = 60)) |> mutate(Y = X^2 + rnorm(n = 60, mean = 0, sd = .2))
+a <- cor_plot(d = out, title = paste0("One outlier: r = ", fr(r = cor(x = out$X, y = out$Y))), labels = TRUE)
+b <- cor_plot(d = curve, title = paste0("Curved: r = ", fr(r = cor(x = curve$X, y = curve$Y))), labels = TRUE)
 a + b
 ```
 
@@ -522,7 +557,7 @@ tibble(
 #| echo: false
 #| fig-width: 8
 #| fig-height: 2.6
-ggplot(ex1, aes(X, Y)) +
+ggplot(data = ex1, mapping = aes(x = X, y = Y)) +
   geom_point(color = sage, size = 2.6, alpha = .8) +
   labs(x = "Hours studying", y = "Exam score") +
   theme_deck(20) +
@@ -541,7 +576,7 @@ ggplot(ex1, aes(X, Y)) +
 ::: {.callout-important .nonincremental}
 ## Answer
 
-A **strong, positive** linear relationship: students who studied more hours tended to earn higher exam scores. In APA style: hours studying and exam scores were strongly positively correlated, *r*(`r n_sig - 2`) = `r fr(cor(ex1$X, ex1$Y))`, *p* `r fp(cor.test(ex1$X, ex1$Y)$p.value)`.
+A **strong, positive** linear relationship: students who studied more hours tended to earn higher exam scores. In APA style: hours studying and exam scores were strongly positively correlated, *r*(`r n_sig - 2`) = `r fr(r = cor(x = ex1$X, y = ex1$Y))`, *p* `r fp(p = cor.test(x = ex1$X, y = ex1$Y)$p.value)`.
 :::
 :::
 
